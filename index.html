@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R36HD guide (R36S clone, board R36S-H.05-V1.2)</title>
+<meta name="description" content="A guide to one specific R36S clone, the R36HD with board R36S-H.05-V1.2: hardware, microSD backup, TreeFrogUI, and free apps for movies, music, PDF, calculations and files.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161a2b'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%2341a56f'/%3E%3Ccircle cx='8' cy='16' r='4' fill='%235b8def'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23dd5a61'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%23e2ab2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="wrap"><a class="home" href="index.html">R36HD guide</a><a href="index.html" aria-current="page">Overview</a><a href="backup.html">Backup</a><a href="apps.html">Install the apps</a><a href="player.html">Movies and Music</a><a href="reader.html">PDF Reader</a><a href="calculator.html">Calculator</a><a href="files.html">File Manager</a></div></div>
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>The R36HD: a weaker R36S clone that can still do a lot</h1>
+    <p><strong>For one specific clone: R36HD, board <code>R36S-H.05-V1.2</code>.</strong> If yours is different, <a href="#check">check it first</a>.</p>
+    <p class="lead">What is really inside it, how to save its original card, which menu to install, and four free apps that make it more useful.</p>
+    <p><a class="btn" href="#check">Is this my device?</a> <a class="btn alt" href="backup.html">Back up the card first</a></p>
+  </div>
+  <nav class="console" aria-label="Contents">
+    <div class="screen">
+      <p>Choose a topic</p>
+      <ol>
+        <li><a href="#check"><span class="dot b"></span>Check your device</a></li>
+        <li><a href="#hardware"><span class="dot b"></span>Hardware compared</a></li>
+        <li><a href="#card"><span class="dot y"></span>Buy a good microSD</a></li>
+        <li><a href="#backup"><span class="dot y"></span>Back up the original</a></li>
+        <li><a href="#ui"><span class="dot g"></span>Install TreeFrogUI</a></li>
+        <li><a href="#apps"><span class="dot r"></span>Install the apps</a></li>
+        <li><a href="#media"><span class="dot v"></span>Music, movies and books</a></li>
+        <li><a href="#links"><span class="dot v"></span>All links</a></li>
+      </ol>
+    </div>
+    <div class="pads" aria-hidden="true"><div class="dpad"></div><div class="abxy"><i class="b"></i><i class="g"></i><i class="r"></i><i class="y"></i></div></div>
+  </nav>
+</div>
+
+<section id="check" class="b"><div class="wrap">
+  <h2>Check your device</h2>
+  <p>Many different consoles are sold as "R36S". They look almost the same, but inside they can be completely different computers. Software for one can fail on another. <strong>This guide is only for the R36HD with board <code>R36S-H.05-V1.2</code>.</strong> The original R36S appears here only for comparison.</p>
+  <ul>
+    <li><strong>R36HD:</strong> looks like an R36S and has a mini HDMI port on top. The board inside is marked <code>R36S-H.05-V1.2</code>.</li>
+    <li><strong>R36SX:</strong> a close relative without HDMI. It usually shows "R36SX" when it starts.</li>
+    <li><strong>Original R36S:</strong> has a Rockchip RK3326 chip and runs systems such as ArkOS.</li>
+  </ul>
+  <div class="note warn"><p><strong>Do not use ArkOS or other R36S systems on the R36HD.</strong> They are made for ARM processors. The R36HD has a MIPS processor and cannot run them.</p></div>
+  <p>TreeFrogUI has a <a href="https://tzubertowski.github.io/TreeFrogUI/guides/r36s-clones/">page for telling these clones apart</a>.</p>
+</div></section>
+
+<section id="hardware" class="b"><div class="wrap">
+  <h2>Hardware compared</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">Original R36S</th><th scope="col">R36HD</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Chip</th><td>Rockchip RK3326</td><td>HiChip HC1600</td></tr>
+      <tr><th scope="row">Processor</th><td>4 cores, ARM Cortex-A35, up to about 1.5 GHz</td><td>1 main core, MIPS 74Kc, measured at 1188 MHz. A second, smaller core handles video and sound.</td></tr>
+      <tr><th scope="row">Graphics</th><td>Mali-G31, a real 3D graphics chip</td><td>No 3D graphics chip. Only simple 2D help, such as copying and scaling pictures.</td></tr>
+      <tr><th scope="row">Memory (RAM)</th><td>1 GB. Some clones have only 512 MB.</td><td>128 MB. Only about 43 MB of it is visible to Linux and the games.</td></tr>
+      <tr><th scope="row">Screen</th><td>3.5 inch, 640 × 480</td><td>640 × 480</td></tr>
+      <tr><th scope="row">System</th><td>ArkOS and similar</td><td>Small built-in Linux, with TreeFrogUI as the menu</td></tr>
+    </tbody>
+  </table></div>
+  <h3>What the numbers mean when you play</h3>
+  <ul>
+    <li><strong>Processor:</strong> older consoles such as NES, Game Boy and Mega Drive are easy. Heavier systems can be slow.</li>
+    <li><strong>Graphics:</strong> without a 3D chip, the processor must draw every 3D picture by itself. This is the main reason 3D games are slow.</li>
+    <li><strong>Memory:</strong> the original has about eight times more. Large games need special versions that load less at once.</li>
+  </ul>
+  <p>Sources: <a href="https://github.com/OverkillLabs3/r36hd-tweaks">measurements by the r36hd-tweaks project</a>, <a href="https://handhelds.wiki/R36S_Overview">Handhelds Wiki on the R36S</a>, <a href="https://handhelds.wiki/R36S_Clones">Handhelds Wiki on the clones</a>, and logs from the console used here.</p>
+</div></section>
+
+<section id="card" class="y"><div class="wrap">
+  <h2>Buy a good microSD</h2>
+  <p>Do not keep using the card that came in the box. Such cards are often unreliable, and some hold much less than the label says. Buy a new card from a known brand and keep the original as your safe copy. <strong>64 GB is a good size.</strong></p>
+  <div class="scroll"><table><thead><tr><th scope="col">What to look at</th><th scope="col">Enough</th><th scope="col">Better</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Size</th><td>32 GB</td><td>64 GB</td><td>64 GB leaves room for games, music and movies. It is the size used for this guide.</td></tr>
+      <tr><th scope="row">Speed mark</th><td>Class 10 or U1 (writes at least 10 MB/s)</td><td>U3 or V30 (writes at least 30 MB/s)</td><td>Copying from the computer is faster.</td></tr>
+      <tr><th scope="row">App mark</th><td>A1</td><td>A1 or A2</td><td>Good at reading many small files, which games do a lot.</td></tr>
+      <tr><th scope="row">Brand</th><td colspan="2">SanDisk, Samsung, Kingston, Lexar or similar</td><td>Buy from a trusted shop, because fake cards are common.</td></tr>
+    </tbody>
+  </table></div>
+  <p>You do not need the most expensive card. The console itself reads cards quite slowly, so reliability matters more than top speed.</p>
+  <p><strong>Test a new card before you fill it:</strong> use <a href="https://www.heise.de/download/product/h2testw-50539">H2testw</a> on Windows or <a href="https://github.com/AltraMayor/f3">F3</a> on Linux. They show whether the card really has the size on its label.</p>
+</div></section>
+
+<section id="backup" class="y"><div class="wrap">
+  <h2>Back up the original first</h2>
+  <p>Before you change anything, make a full copy (an "image") of the original microSD. If something goes wrong, you can always return to it.</p>
+  <ol>
+    <li>Put the original card in your computer with a card reader.</li>
+    <li>If Windows asks to format the card, press <strong>Cancel</strong>.</li>
+    <li>Read the whole card into one file, for example with USBImager on Windows or <code>dd</code> on Linux.</li>
+    <li>Keep that file and the original card in a safe place.</li>
+  </ol>
+  <div class="note warn"><p><strong>"The card is not recognised."</strong> This is common with these consoles. The list of partitions on the card is often damaged, so Windows and Linux show an empty or unreadable card. The games are usually still there, and you can still make a backup and copy them out.</p></div>
+  <p><a class="btn" href="backup.html">Full backup guide</a> <a class="btn alt" href="backup.html#unreadable">My card is not recognised</a></p>
+</div></section>
+
+<section id="ui" class="g"><div class="wrap">
+  <h2>Install TreeFrogUI</h2>
+  <p><a href="https://github.com/tzubertowski/TreeFrogUI">TreeFrogUI</a> is a free menu made for this family of consoles, and the one that works best on the R36HD. It replaces the original menu and runs games for many old systems, plus music, video and books.</p>
+  <figure>
+    <img src="images/treefrogui.png" alt="The TreeFrogUI menu showing game systems side by side">
+    <figcaption>TreeFrogUI. Picture from the <a href="https://github.com/tzubertowski/TreeFrogUI">TreeFrogUI project</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</figcaption>
+  </figure>
+  <h3>The easy way</h3>
+  <ol>
+    <li>Put your <strong>new</strong> microSD in the computer. Everything on it will be erased.</li>
+    <li>Download the <a href="https://github.com/tzubertowski/TreeFrogUI-installer/releases/latest">TreeFrogUI Installer</a>. On Windows, right-click it and choose <strong>Run as administrator</strong>.</li>
+    <li>Choose <strong>R36HD</strong>, then choose your new card. Check its name and size carefully.</li>
+    <li>Let it format the card and copy the files.</li>
+    <li>Eject the card safely, put it in the console and switch it on.</li>
+  </ol>
+  <p>If you prefer to do it by hand, follow the <a href="https://github.com/tzubertowski/TreeFrogUI/blob/main/install.md">official installation guide</a>.</p>
+  <h3>Add your games</h3>
+  <p>Copy games into the matching folder inside <code>roms</code>, for example <code>roms/GBA</code> or <code>roms/FC</code>. Games from the original card can go into the folders with the same names. Here is the <a href="https://tzubertowski.github.io/TreeFrogUI/guides/folders/">full list of folders</a>.</p>
+  <h3>Useful buttons while playing</h3>
+  <div class="scroll"><table><thead><tr><th scope="col">Buttons</th><th scope="col">What they do</th></tr></thead>
+    <tbody>
+      <tr><td>SELECT + START</td><td>Open the menu</td></tr>
+      <tr><td>SELECT + R2 / L2</td><td>Save / load the state of the game</td></tr>
+      <tr><td>SELECT + R1</td><td>Fast-forward (switch it on in the menu first)</td></tr>
+      <tr><td>SELECT + L1</td><td>Screenshot</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Videos</h3>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=O5-A-NIhN9k">Setting up TreeFrogUI with the installer</a> (SjslTech)</li>
+    <li><a href="https://www.youtube.com/watch?v=Pzw7mxt_j-U">TreeFrogUI: full install guide and tests on the R36SX</a> (SjslTech)</li>
+  </ul>
+</div></section>
+
+<section id="apps" class="r"><div class="wrap">
+  <h2>Four free apps</h2>
+  <p>These apps are made for the R36HD. They appear in TreeFrogUI under <strong>Apps &gt; My Apps</strong>.</p>
+  <div class="cards">
+    <a href="player.html"><img src="images/player.png" width="640" height="480" alt=""><strong>Movies and Music</strong><span>Subtitles, playlists, covers, rare sound types</span></a>
+    <a href="reader.html"><img src="images/reader.png" width="640" height="480" alt=""><strong>PDF Reader</strong><span>PDF, EPUB, text, Markdown</span></a>
+    <a href="calculator.html"><img src="images/calculator.png" width="640" height="480" alt=""><strong>Calculator</strong><span>Graphs, equations, units</span></a>
+    <a href="files.html"><img src="images/files.png" width="640" height="480" alt=""><strong>File Manager</strong><span>Copy, move, delete, rename</span></a>
+  </div>
+  <div class="note warn"><p><strong>Back up first.</strong> The installer offers a full backup of the card before it changes anything.</p></div>
+  <p><a class="btn" href="apps.html">Install the apps</a></p>
+</div></section>
+
+<section id="media" class="v"><div class="wrap">
+  <h2>Music, movies and books</h2>
+  <p>Everything goes inside the <code>roms</code> folder. Folders called <code>Music</code> or <code>Movies</code> at the top of the card are <strong>not</strong> read by TreeFrogUI.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">What</th><th scope="col">Put it in</th><th scope="col">File types</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Music</th><td><code>roms/music/My Songs/</code><br>Each folder is one playlist.</td><td>MP3, M4A, AAC, WAV, FLAC, OGG, Opus</td></tr>
+      <tr><th scope="row">Movies</th><td><code>roms/videos/</code></td><td>MP4, MKV, AVI, MOV, WMV</td></tr>
+      <tr><th scope="row">Books and comics</th><td><code>roms/Ebook/</code></td><td>EPUB, MOBI, PDF, FB2, CBZ</td></tr>
+      <tr><th scope="row">Pictures</th><td><code>roms/images/</code></td><td>JPG, PNG, BMP, GIF, WebP, TIFF</td></tr>
+    </tbody>
+  </table></div>
+  <p>The buttons below are for TreeFrogUI's own programs. If you installed the <a href="apps.html">apps</a>, use the guides for <a href="player.html">Movies and Music</a> and <a href="reader.html">PDF Reader</a>.</p>
+  <ul>
+    <li><strong>Music:</strong> A or START pauses, X and Y change the song, left and right jump 10 seconds, SELECT changes between normal, repeat and random.</li>
+    <li><strong>Movies:</strong> if a film does not play, convert it to an H.264 MP4 at 640 × 480 or smaller.</li>
+    <li><strong>Books:</strong> R1 and L1 turn the page, and SELECT opens a menu for text size and font. Your page is remembered. In a PDF, X and Y zoom.</li>
+  </ul>
+  <p>EPUB and MOBI are easier to read than PDF on this small screen, because the text size can change.</p>
+</div></section>
+
+<section id="links"><div class="wrap">
+  <h2>All links</h2>
+  <div class="links">
+    <div class="b"><h3>Device and hardware</h3><ul>
+      <li><a href="https://tzubertowski.github.io/TreeFrogUI/guides/r36s-clones/">Which clone do I have?</a></li>
+      <li><a href="https://handhelds.wiki/R36HD">R36HD on Handhelds Wiki</a></li>
+      <li><a href="https://handhelds.wiki/R36S_Clones">R36S clones on Handhelds Wiki</a></li>
+      <li><a href="https://github.com/OverkillLabs3/r36hd-tweaks">r36hd-tweaks: measurements</a></li>
+      <li><a href="https://github.com/goph-R/SF3000-RE">SF3000-RE: research on a sister console</a></li>
+    </ul></div>
+    <div class="y"><h3>MicroSD and backup</h3><ul>
+      <li><a href="backup.html">Backup guide</a></li>
+      <li><a href="https://gitlab.com/bztsrc/usbimager">USBImager</a></li>
+      <li><a href="https://sourceforge.net/projects/win32diskimager/">Win32 Disk Imager</a></li>
+      <li><a href="https://www.cgsecurity.org/wiki/TestDisk_Download">TestDisk</a></li>
+      <li><a href="https://www.heise.de/download/product/h2testw-50539">H2testw</a> and <a href="https://github.com/AltraMayor/f3">F3</a></li>
+    </ul></div>
+    <div class="g"><h3>TreeFrogUI</h3><ul>
+      <li><a href="https://github.com/tzubertowski/TreeFrogUI">Project on GitHub</a></li>
+      <li><a href="https://tzubertowski.github.io/TreeFrogUI/">Website</a></li>
+      <li><a href="https://github.com/tzubertowski/TreeFrogUI-installer/releases/latest">Installer</a></li>
+      <li><a href="https://github.com/tzubertowski/TreeFrogUI/blob/main/install.md">Installation guide</a></li>
+      <li><a href="https://tzubertowski.github.io/TreeFrogUI/guides/folders/">Game folders</a></li>
+    </ul></div>
+    <div class="r"><h3>Apps</h3><ul>
+      <li><a href="apps.html">Install the apps</a></li>
+      <li><a href="player.html">Movies and Music</a></li>
+      <li><a href="reader.html">PDF Reader</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="files.html">File Manager</a></li>
+    </ul></div>
+    <div class="v"><h3>Music, movies, books</h3><ul>
+      <li><a href="#media">Folders and file types</a></li>
+      <li><a href="https://github.com/tzubertowski/TreeFrogUI/blob/main/docs/cores/ebook.md">Ebook reader</a></li>
+      <li><a href="https://github.com/tzubertowski/TreeFrogUI/blob/main/docs/cores/rockbox.md">Rockbox, a bigger music player</a></li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>This guide is only for the R36HD clone with board R36S-H.05-V1.2. You use it at your own risk, so keep a backup.</p>
+<p>It is a fan project, not connected to TreeFrogUI or the maker of the console. It contains no games. Names and trademarks belong to their owners.</p>
+</div></footer>
+</body>
+</html>

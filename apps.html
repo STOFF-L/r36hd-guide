@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install the R36HD apps</title>
+<meta name="description" content="Four free apps for the R36HD with TreeFrogUI: movie and music player, PDF reader, calculator and file manager. Backup, installation, undo and help.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161a2b'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%2341a56f'/%3E%3Ccircle cx='8' cy='16' r='4' fill='%235b8def'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23dd5a61'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%23e2ab2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="wrap"><a class="home" href="index.html">R36HD guide</a><a href="index.html">Overview</a><a href="backup.html">Backup</a><a href="apps.html" aria-current="page">Install the apps</a><a href="player.html">Movies and Music</a><a href="reader.html">PDF Reader</a><a href="calculator.html">Calculator</a><a href="files.html">File Manager</a></div></div>
+<main>
+<div class="wrap page">
+  <h1>Four apps for the R36HD</h1>
+  <p class="lead">A movie and music player, a PDF and book reader, a scientific calculator and a file manager. One installer makes the backup and does the rest.</p>
+  <p><a class="btn" href="#install">Install</a> <a class="btn alt" href="#back-up-first">Back up first</a></p>
+  <ul><li><a href="#back-up-first">Back up first</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#open-the-apps">Open the apps</a></li><li><a href="#where-to-put-your-files">Where to put your files</a></li><li><a href="#what-the-installer-changes">What the installer changes</a></li><li><a href="#update-or-remove">Update or remove</a></li><li><a href="#bring-a-backup-back">Bring a backup back</a></li><li><a href="#if-something-does-not-work">If something does not work</a></li><li><a href="#what-was-tested">What was tested</a></li><li><a href="#source-code-and-licences">Source code and licences</a></li></ul>
+</div>
+<section id="back-up-first" class="g"><div class="wrap">
+<h2>Back up first</h2>
+<div class="note warn"><p><strong>Make a backup before you install anything.</strong> The card holds your games and saved games. If a card is old or damaged, writing to it can harm other files. Only a backup brings them back.</p></div>
+<p>The installer asks for a backup before it changes the card. You choose:</p>
+<div class="scroll"><table><thead><tr><th scope="col">Choice</th><th scope="col">What it saves</th><th scope="col">When</th></tr></thead><tbody><tr><td><strong>1 Full backup</strong> (recommended)</td><td>every file on the card</td><td>the first time, and whenever you are not sure</td></tr><tr><td>2 Quick backup</td><td>saved games, settings, and the files that the installer changes</td><td>you already have a full backup</td></tr><tr><td>3 No backup</td><td>nothing</td><td>you made one a moment ago</td></tr></tbody></table></div>
+<ul><li>The backup goes to <code>R36HD SD card backup</code> in your user folder on the computer. You can type another folder.</li><li>It needs as much free space as the card uses, and it can take half an hour or longer.</li><li>After copying, the installer looks for files that are missing. If a file could not be read, it tells you and stops, unless you say yes.</li><li>You still have the <strong>original card from the box</strong>? Make a full image of it too: <a href="backup.html">backup guide</a>.</li></ul>
+</div></section>
+<section id="what-you-need" class="g"><div class="wrap">
+<h2>What you need</h2>
+<ul><li>An <strong>R36HD</strong> with board <code>R36S-H.05-V1.2</code>. The apps are made for this console only. <a href="index.html#check">Check your device</a>.</li><li><strong>TreeFrogUI</strong> on the SD card. The apps were made with version 2.0.0. <a href="index.html#ui">Install TreeFrogUI</a>.</li><li>A computer with <strong>Windows 10 or 11</strong> and a card reader. The console's own USB mode is not enough, because the installer needs a drive letter.</li><li>About 40 MB free on the card.</li></ul>
+</div></section>
+<section id="install" class="g"><div class="wrap">
+<h2>Install</h2>
+<p><a class="btn" href="downloads/R36HD-Apps.zip" download>Download R36HD-Apps.zip (11 MB)</a></p>
+<ol><li>Download the ZIP file.</li><li>Right-click it and choose <strong>Extract All</strong>. Do not start the installer inside the ZIP.</li><li>Put the console's SD card into the computer. If Windows asks to format it, press <strong>Cancel</strong>.</li><li>Open the unpacked folder and double-click <code>INSTALL.bat</code>.</li><li>Choose the backup. Press Enter for the full backup.</li><li>Choose the apps. Press Enter for all four.</li><li>Wait for the green word <strong>READY</strong>. Do not take the card out before.</li><li>In File Explorer, right-click the card and choose <strong>Eject</strong>.</li><li>Put the card into the console and switch it on.</li></ol>
+<p><strong>Windows shows "Windows protected your PC"?</strong> This appears for many small free programs. Continue only if you downloaded the file from this page: <strong>More info &gt; Run anyway</strong>. The installer is a readable text file: <code>files\setup.ps1</code>.</p>
+<details><summary>Check the download (SHA-256)</summary><p>In PowerShell: <code>Get-FileHash .\R36HD-Apps.zip</code></p><p><code>fa55f7bbf0358f0640c9a3cbd2c8e1f9db571807b85944f72ffb6060f9dc83d2</code></p></details>
+</div></section>
+<section id="open-the-apps" class="g"><div class="wrap">
+<h2>Open the apps</h2>
+<p>Open <strong>Apps</strong> and press Down until you see <strong>My Apps</strong>, near the end of the list. All your apps are in there.</p>
+<figure><img src="images/my-apps.png" width="640" height="480" alt="The folder My Apps in TreeFrogUI with the apps and their icons"><figcaption>My Apps in <a href="https://github.com/tzubertowski/TreeFrogUI">TreeFrogUI</a>.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th scope="col">App</th><th scope="col">What it does</th><th scope="col">Guide</th></tr></thead><tbody><tr><td>Movies and Music</td><td>films, subtitles, songs, playlists</td><td><a href="player.html">open</a></td></tr><tr><td>PDF Reader</td><td>PDF, books, text, Markdown</td><td><a href="reader.html">open</a></td></tr><tr><td>Calculator</td><td>scientific, graphs, equations, units</td><td><a href="calculator.html">open</a></td></tr><tr><td>File Manager</td><td>copy, move, delete, rename</td><td><a href="files.html">open</a></td></tr></tbody></table></div>
+<p>My Apps takes the place of the entry <strong>Rockbox</strong>. Rockbox is still inside it. <strong>START + SELECT</strong> together closes an app. In the calculator you can also press B on an empty line, in the file manager B at the top folder.</p>
+</div></section>
+<section id="where-to-put-your-files" class="g"><div class="wrap">
+<h2>Where to put your files</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Files</th><th scope="col">Folder on the SD card</th></tr></thead><tbody><tr><td>Films</td><td><code>roms\videos</code></td></tr><tr><td>Subtitles</td><td>next to the film, with the same name</td></tr><tr><td>Songs</td><td><code>roms\music</code></td></tr><tr><td>Song words (.lrc)</td><td>next to the song, with the same name</td></tr><tr><td>PDF, books, text, Markdown</td><td><code>roms\Ebook</code></td></tr></tbody></table></div>
+<p>Write the names exactly like this. The console sees <code>Ebook</code> and <code>ebook</code> as two different folders. You can make folders inside them.</p>
+</div></section>
+<section id="what-the-installer-changes" class="g"><div class="wrap">
+<h2>What the installer changes</h2>
+<div class="scroll"><table><thead><tr><th scope="col">On the card</th><th scope="col">What happens</th></tr></thead><tbody><tr><td><code>apps</code></td><td>new folder with the apps</td></tr><tr><td><code>roms\rockbox</code></td><td>gets the entries and icons for My Apps</td></tr><tr><td><code>roms\Ebook</code></td><td>gets two small samples</td></tr><tr><td><code>cubegm\video_player</code>, <code>cubegm\ebook</code>, <code>cubegm\rockbox.sh</code></td><td>open the new apps. The original files stay next to them with the ending <code>.original</code>.</td></tr><tr><td><code>frogui\lang\builtin</code></td><td>the name "Rockbox" becomes "My Apps". Copies of the original files are in <code>apps\original names</code>.</td></tr></tbody></table></div>
+<p>It never formats or repairs a card, it deletes no file, and it sends nothing over the internet. Every copied app file is compared with the original.</p>
+</div></section>
+<section id="update-or-remove" class="g"><div class="wrap">
+<h2>Update or remove</h2>
+<ul><li><strong>New version of the apps:</strong> download it and run <code>INSTALL.bat</code> again. Bookmarks and settings stay.</li><li><strong>After a TreeFrogUI update:</strong> if My Apps is gone, run <code>INSTALL.bat</code> again.</li><li><strong>Remove the apps:</strong> double-click <code>UNDO (remove the apps).bat</code>. The original programs and names come back. Films, music and books stay.</li></ul>
+</div></section>
+<section id="bring-a-backup-back" class="g"><div class="wrap">
+<h2>Bring a backup back</h2>
+<p><strong>A few files:</strong> open the backup folder on the computer and copy the files to the same place on the card.</p>
+<p><strong>The whole card</strong>, for example onto a new one:</p>
+<ol><li>Prepare the new card with the <a href="index.html#ui">TreeFrogUI installer</a>.</li><li>Copy everything from the backup folder onto it. Let Windows replace files with the same name.</li><li>Eject the card and try it in the console.</li></ol>
+<p>If you made an image of the original card instead, see <a href="backup.html#restore">Restore the backup</a>.</p>
+</div></section>
+<section id="if-something-does-not-work" class="g"><div class="wrap">
+<h2>If something does not work</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>"No SD card with TreeFrogUI found"</td><td>Use a card reader. Check that File Explorer shows the card with the folders <code>cubegm</code> and <code>roms</code>.</td></tr><tr><td>"More than one card found"</td><td>Take out the other card.</td></tr><tr><td>"Unpack the whole ZIP first"</td><td>Right-click the ZIP, <strong>Extract All</strong>, and start <code>INSTALL.bat</code> in the new folder.</td></tr><tr><td>"This version of TreeFrogUI has no Rockbox entry"</td><td>Update TreeFrogUI.</td></tr><tr><td>"Windows reports errors on this card"</td><td>Make a full backup now. A new card is safer than the old one.</td></tr><tr><td>"The backup needs ... GB"</td><td>Make room on the computer, or type a folder on another disk.</td></tr><tr><td>I cannot find the apps</td><td>They are in <strong>Apps &gt; My Apps</strong>, not in Games. Press Down, the list is longer than the screen.</td></tr><tr><td>The entry is still called Rockbox</td><td>Open it, the apps are in there. Restart the console.</td></tr><tr><td>An app closes at once</td><td>Open an issue on GitHub and attach the file <code>log.txt</code> from the folder <code>apps\(name of the app)\data</code> on the card.</td></tr><tr><td>A film does not play</td><td>See <a href="player.html#which-films-play-well">which films play well</a>.</td></tr></tbody></table></div>
+</div></section>
+<section id="what-was-tested" class="g"><div class="wrap">
+<h2>What was tested</h2>
+<p>The installer, the backup and the undo were tested on copies of a TreeFrogUI card. The apps were tested in an emulator, started from the real TreeFrogUI menu. <strong>They still need tests on real consoles</strong>, above all the picture and sound of films, and the file manager. Please report what works and what does not.</p>
+</div></section>
+<section id="source-code-and-licences" class="g"><div class="wrap">
+<h2>Source code and licences</h2>
+<ul><li>The source code of the apps is in the folder <code>source</code> of this repository. The apps are free software under the <strong>GNU AGPL 3.0</strong>.</li><li>They use <a href="https://mupdf.com/">MuPDF</a> 1.26.12 (AGPL 3.0), <a href="https://ffmpeg.org/">FFmpeg</a> 4.4 (LGPL 2.1, in the player), the fonts Noto Sans, Noto Naskh Arabic and URW Nimbus (SIL OFL 1.1) and Droid Sans Fallback (Apache 2.0), and the libraries FreeType, HarfBuzz, Gumbo, OpenJPEG, jbig2dec, libjpeg and zlib.</li><li>All licence texts are in the folder <code>licenses</code> of the download.</li><li>There is no warranty.</li></ul>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<p>This guide is only for the R36HD clone with board R36S-H.05-V1.2. You use it at your own risk, so keep a backup.</p>
+<p>It is a fan project, not connected to TreeFrogUI or the maker of the console. It contains no games. Names and trademarks belong to their owners.</p>
+</div></footer>
+</body>
+</html>

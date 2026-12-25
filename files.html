@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Manager for the R36HD</title>
+<meta name="description" content="How to use the file manager for the R36HD: copy, move, delete, rename, trash and ZIP files.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161a2b'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%2341a56f'/%3E%3Ccircle cx='8' cy='16' r='4' fill='%235b8def'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23dd5a61'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%23e2ab2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="wrap"><a class="home" href="index.html">R36HD guide</a><a href="index.html">Overview</a><a href="backup.html">Backup</a><a href="apps.html">Install the apps</a><a href="player.html">Movies and Music</a><a href="reader.html">PDF Reader</a><a href="calculator.html">Calculator</a><a href="files.html" aria-current="page">File Manager</a></div></div>
+<main>
+<div class="wrap hero">
+  <div><h1>File Manager</h1><p class="lead">Copy, move, delete and rename the files on the SD card, without a computer.</p><p><a class="btn" href="apps.html">Install it</a> <a class="btn alt" href="#buttons">Buttons</a></p>
+  <ul><li><a href="#install-and-open">Install and open</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#copy-or-move">Copy or move</a></li><li><a href="#delete-and-bring-back">Delete and bring back</a></li><li><a href="#open-files">Open files</a></li><li><a href="#safety">Safety</a></li><li><a href="#what-was-tested">What was tested</a></li></ul></div>
+  <figure><img src="images/files.png" width="640" height="480" alt="The menu of the file manager"></figure>
+</div>
+<section id="install-and-open" class="v"><div class="wrap">
+<h2>Install and open</h2>
+<ol><li>Back up your card and install the apps: <a href="apps.html">step by step</a>.</li><li>On the console, open <strong>Apps &gt; My Apps &gt; File Manager</strong>. My Apps is near the end of the Apps list.</li></ol>
+</div></section>
+<section id="buttons" class="v"><div class="wrap">
+<h2>Buttons</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>A</td><td>open a folder or file</td></tr><tr><td>B</td><td>one folder up</td></tr><tr><td>X</td><td>select, for one or many files</td></tr><tr><td>L2</td><td>select all, or none</td></tr><tr><td><strong>Y</strong></td><td><strong>menu: copy, cut, paste, delete, rename, new folder, search, trash</strong></td></tr><tr><td>R2</td><td>paste here</td></tr><tr><td>L1 / R1</td><td>page up / down</td></tr><tr><td>START</td><td>places: films, music, books, games, saved games</td></tr><tr><td>SELECT</td><td>size and details</td></tr></tbody></table></div>
+</div></section>
+<section id="copy-or-move" class="v"><div class="wrap">
+<h2>Copy or move</h2>
+<ol><li>Stand on the file, or select several with <strong>X</strong>.</li><li>Press <strong>Y</strong> and choose <strong>Copy</strong> or <strong>Cut (move)</strong>.</li><li>Go to the other folder and press <strong>R2</strong>.</li></ol>
+<p>If a file with this name is already there, you choose: keep both, replace or skip. Hold <strong>B</strong> to stop a long copy.</p>
+</div></section>
+<section id="delete-and-bring-back" class="v"><div class="wrap">
+<h2>Delete and bring back</h2>
+<ul><li><strong>Delete</strong> puts files into the trash. To bring them back: <strong>Y &gt; Trash</strong>, choose the file, <strong>Bring it back</strong>.</li><li>The trash still uses space on the card. <strong>Y &gt; Trash &gt; Empty the trash</strong> makes it free.</li><li><strong>Delete for good</strong> does not use the trash and cannot be undone.</li></ul>
+</div></section>
+<section id="open-files" class="v"><div class="wrap">
+<h2>Open files</h2>
+<ul><li>Books, text, Markdown and pictures open in <strong>PDF Reader</strong>, films and music in <strong>Movies and Music</strong>. Install these two apps too. When you close them, you are back in the same folder.</li><li>ZIP and TAR files are unpacked into a new folder.</li><li><strong>Y &gt; Open as text</strong> shows any file as text.</li></ul>
+</div></section>
+<section id="safety" class="v"><div class="wrap">
+<h2>Safety</h2>
+<ul><li>The folders <code>cubegm</code>, <code>roms</code>, <code>roms\ports</code>, <code>roms\rockbox</code> and <code>apps</code> cannot be deleted, moved or renamed. The console needs them.</li><li>For other system files, games and apps it warns you first. If you are not sure, choose No.</li><li>A copy gets its real name only when it is complete. A stopped copy leaves no half file.</li><li><strong>Y &gt; Check copies</strong> reads every copy again and compares it. It takes about twice as long. Use it if you do not trust the card.</li><li>Do not switch the console off while it copies.</li></ul>
+</div></section>
+<section id="what-was-tested" class="v"><div class="wrap">
+<h2>What was tested</h2>
+<p>Copying, moving, name clashes, trash, bringing back, renaming, new folders and unpacking were tested in an emulator. <strong>It still needs tests on real consoles</strong>, so try it first with a file you have twice. Files over 4 GB do not fit on this type of card (FAT32). If something is wrong, open an issue on GitHub and attach the file <code>apps\file-manager\data\log.txt</code> from your card.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<p>This guide is only for the R36HD clone with board R36S-H.05-V1.2. You use it at your own risk, so keep a backup.</p>
+<p>It is a fan project, not connected to TreeFrogUI or the maker of the console. It contains no games. Names and trademarks belong to their owners.</p>
+</div></footer>
+</body>
+</html>

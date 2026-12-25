@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back up the R36HD microSD</title>
+<meta name="description" content="How to back up the original microSD of the R36HD clone on Windows and Linux, even when the card is not recognised.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161a2b'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%2341a56f'/%3E%3Ccircle cx='8' cy='16' r='4' fill='%235b8def'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23dd5a61'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%23e2ab2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="wrap"><a class="home" href="index.html">R36HD guide</a><a href="index.html">Overview</a><a href="backup.html" aria-current="page">Backup</a><a href="apps.html">Install the apps</a><a href="player.html">Movies and Music</a><a href="reader.html">PDF Reader</a><a href="calculator.html">Calculator</a><a href="files.html">File Manager</a></div></div>
+<main>
+<div class="wrap page">
+  <h1>Back up the original microSD</h1>
+  <p class="lead">Make one complete copy of the card, then work only with that copy. The original stays untouched.</p>
+  <div class="note"><p><strong>This page is about the card that came with the console.</strong> For a card that already runs TreeFrogUI, the <a href="apps.html#back-up-first">app installer</a> can make a backup of all files.</p></div>
+  <ul>
+    <li><a href="#windows">Make the backup on Windows</a></li>
+    <li><a href="#linux">Make the backup on Linux</a></li>
+    <li><a href="#unreadable">The card is not recognised</a></li>
+    <li><a href="#games">Copy the games out of the backup</a></li>
+    <li><a href="#restore">Restore the backup</a></li>
+    <li><a href="#videos">Video guides</a></li>
+  </ul>
+  <div class="note warn"><p><strong>Three rules</strong></p>
+    <ul>
+      <li>If Windows asks to format the card, press <strong>Cancel</strong>.</li>
+      <li>Do not run repair tools, such as CHKDSK, on the original card.</li>
+      <li>You need as much free space on the computer as the size of the card.</li>
+    </ul>
+  </div>
+</div>
+
+<section id="windows" class="y"><div class="wrap">
+  <h2>Make the backup on Windows</h2>
+  <ol>
+    <li>Download <a href="https://gitlab.com/bztsrc/usbimager">USBImager</a>. It is small and free, and it lists the card even when Windows gives it no drive letter.</li>
+    <li>Put the original card in the card reader. Close any message about formatting.</li>
+    <li>Start USBImager as administrator and choose the card. Check that the size fits.</li>
+    <li>Press <strong>Read</strong>. The program copies the card into an image file. This can take a long time.</li>
+    <li>Rename the file to something clear, such as <code>r36hd-original.img</code>. If it ends in <code>.zst</code> or <code>.bz2</code>, it is compressed. Unpack it before you open it with other tools.</li>
+  </ol>
+  <p><a href="https://sourceforge.net/projects/win32diskimager/">Win32 Disk Imager</a> also works, but only if the card has a drive letter: choose a file name, choose the card and press <strong>Read</strong>, <em>not</em> Write.</p>
+</div></section>
+
+<section id="linux" class="y"><div class="wrap">
+  <h2>Make the backup on Linux</h2>
+  <p>Find the name of the card first. Compare the list before and after you put the card in.</p>
+  <pre><code>lsblk -o NAME,SIZE,FSTYPE,LABEL,MODEL</code></pre>
+  <p>Then copy the whole card. Replace <code>sdX</code> with the name of your card, without a number at the end.</p>
+  <pre><code>sudo dd if=/dev/sdX of="$HOME/r36hd-original.img" bs=4M status=progress conv=fsync</code></pre>
+  <div class="note warn"><p><code>if=</code> is the card you read from and <code>of=</code> is the file you write to. Check both before you press Enter, because swapping them destroys the card.</p></div>
+  <p>If the card gives read errors, use <code>ddrescue</code>. It skips the bad places and tries them again later:</p>
+  <pre><code>sudo ddrescue -d /dev/sdX "$HOME/r36hd-original.img" "$HOME/r36hd-original.map"</code></pre>
+</div></section>
+
+<section id="unreadable" class="y"><div class="wrap">
+  <h2>The card is not recognised</h2>
+  <p>Many cards from this family of consoles have a missing or damaged partition table. That is the list which tells a computer where the files begin. The console can start from the card anyway, but Windows calls it unformatted, and Linux may show a disk without partitions.</p>
+  <ul>
+    <li><strong>You can still make the backup.</strong> The methods above read the raw card and do not need the partition table.</li>
+    <li>If the card does not appear in the list at all, try another card reader or USB port.</li>
+    <li>The size may also surprise you. One card of this kind was labelled 64 GB but held <a href="https://github.com/Witali/r36sx_disasm#original-sd-card-warning">only 16 GB</a>.</li>
+  </ul>
+  <p>The next part shows how to open the files inside such a backup.</p>
+</div></section>
+
+<section id="games" class="y"><div class="wrap">
+  <h2>Copy the games out of the backup</h2>
+  <p><a href="https://www.cgsecurity.org/wiki/TestDisk_Download">TestDisk</a> is free and works on Windows and Linux. It finds the lost partition and copies files out of it. These steps change nothing in your backup.</p>
+  <ol>
+    <li>Open the backup with TestDisk.
+      <p><strong>Windows:</strong> drag the <code>.img</code> file onto <code>testdisk_win.exe</code>.</p>
+      <p><strong>Linux:</strong></p>
+      <pre><code>testdisk "$HOME/r36hd-original.img"</code></pre></li>
+    <li>If it asks about a log file, choose <strong>No Log</strong>. Choose the image and <strong>Proceed</strong>.</li>
+    <li>Choose <strong>Intel</strong>, then <strong>Analyse</strong>, then <strong>Quick Search</strong>.</li>
+    <li>Select the FAT32 partition it found and press <kbd>P</kbd>. You should see folders such as <code>cubegm</code>, <code>FC</code> and <code>GBA</code>.</li>
+    <li>Press <kbd>a</kbd> to select everything, then <kbd>C</kbd> (capital) to copy.</li>
+    <li>Go to a folder on your computer and press <kbd>C</kbd> again.</li>
+    <li>Press <kbd>q</kbd> until TestDisk closes. Do <strong>not</strong> choose Write.</li>
+  </ol>
+  <p>If nothing is found, use <strong>Deeper Search</strong>.</p>
+  <h3>Where the games are</h3>
+  <p>The original card has one folder for each system: <code>FC</code> (NES), <code>SFC</code> (SNES), <code>GB</code>, <code>GBC</code>, <code>GBA</code>, <code>MD</code> (Mega Drive), <code>SMS</code>, <code>GG</code>, <code>PCE</code>, <code>NGPC</code>, <code>WSC</code>, <code>ATARI</code>, <code>MAME</code> and <code>PS</code>. With TreeFrogUI, copy the games into the folders of the same name inside <code>roms</code>.</p>
+  <details><summary>Repair the backup so that it opens like a normal disk</summary>
+    <p>Do this only on a <strong>second copy</strong> of the image. In TestDisk, after Quick Search, press Enter and choose <strong>Write</strong>. It writes a new partition table into that copy.</p>
+    <p><strong>Windows:</strong> you can now open the image with 7-Zip and copy files out of it.</p>
+    <p><strong>Linux:</strong> connect the image and open its first partition without changing it. The first command prints a name such as <code>/dev/loop0</code>. Use that name in the other lines.</p>
+    <pre><code>sudo losetup --find --partscan --show --read-only "$HOME/r36hd-copy.img"
+sudo mkdir -p /mnt/r36hd
+sudo mount -o ro /dev/loop0p1 /mnt/r36hd</code></pre>
+    <p>When you have finished:</p>
+    <pre><code>sudo umount /mnt/r36hd
+sudo losetup -d /dev/loop0</code></pre>
+  </details>
+</div></section>
+
+<section id="restore" class="y"><div class="wrap">
+  <h2>Restore the backup</h2>
+  <p>The new card must have at least as much space as the image. Writing erases everything on that card.</p>
+  <ul>
+    <li><strong>Windows:</strong> open USBImager, choose the image and the new card, and press <strong>Write</strong>.</li>
+    <li><strong>Linux:</strong> check the name with <code>lsblk</code>, then run the command below.</li>
+  </ul>
+  <pre><code>sudo dd if="$HOME/r36hd-original.img" of=/dev/sdX bs=4M status=progress conv=fsync</code></pre>
+  <p>Do not install TreeFrogUI over a restored original card. It needs a <a href="index.html#ui">fresh card with its own base files</a>, which its installer downloads for you.</p>
+</div></section>
+
+<section id="videos" class="y"><div class="wrap">
+  <h2>Video guides</h2>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=WLRLR8J3Tdc">How to Backup/Clone Your SD Card, 2 minute tutorial</a> (TechDweeb)</li>
+    <li><a href="https://www.youtube.com/watch?v=rmYASaTxKso&amp;t=212s">Ultimate R36SX Guide</a> (SjslTech). It covers the closest relative of the R36HD: backup from 3:32, repair of the original card from 6:48, and copying files out of a backup from 10:45.</li>
+  </ul>
+  <p>Prefer to read? TechTactician explains <a href="https://techtactician.com/back-up-and-restore-a-retro-handheld-microsd-card/">another Windows method with HDD Raw Copy Tool</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>This guide is only for the R36HD clone with board R36S-H.05-V1.2. You use it at your own risk, so keep a backup.</p>
+<p>It is a fan project, not connected to TreeFrogUI or the maker of the console. It contains no games. Names and trademarks belong to their owners.</p>
+</div></footer>
+</body>
+</html>
