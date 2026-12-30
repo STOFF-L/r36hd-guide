@@ -45,15 +45,17 @@ if __name__=='__main__':
             open(S+'/obj/e.rsp','w').write('\n'.join('"%s"'%x for x in ob)); 
             if os.path.exists(a): os.remove(a)
             print(subprocess.run([Z,'ar','rcs',a,'@'+S+'/obj/e.rsp'],capture_output=True,text=True).stderr)
-        uf=[*own,'-I'+S+'/../ffb/b4','-I'+FF,'-I'+S+'/src','-D_FILE_OFFSET_BITS=64','-D_GNU_SOURCE']
+        uf=[*own,'-I'+S+'/../ffb/b4','-I'+FF,'-I'+S+'/src','-I'+M+'/thirdparty/zlib','-D_FILE_OFFSET_BITS=64','-D_GNU_SOURCE']
         os.makedirs(S+'/out',exist_ok=True)
+        r=subprocess.run([Z,'cc','-target','mipsel-linux-musleabihf','-mcpu=mips32r2','-static','-Os','-s','-w','-g0','-D_GNU_SOURCE','-ffile-prefix-map='+S+'=.','-Wl,--gc-sections','-I'+S+'/src',S+'/src/watch.c',S+'/src/icon.c',S+'/src/charge.c','-lm','-o',S+'/out/charge_watch'],capture_output=True,text=True); print('charge_watch',r.returncode,r.stderr[-900:],os.path.getsize(S+'/out/charge_watch') if not r.returncode else '')
+        r=subprocess.run([Z,'cc',*T,'-Os','-s','-g0','-shared','-fPIC','-w','-ffile-prefix-map='+S+'=.','-Wl,-soname,back.so',S+'/src/back.c','-ldl','-o',S+'/out/back.so'],capture_output=True,text=True); print('back.so',r.returncode,r.stderr[-900:])
         r=subprocess.run([Z,'cc',*T,'-shared','-fPIC','-w','-Wl,-soname,libffplayer.so','-I'+S+'/src',S+'/src/stub.c','-o',S+'/out/libffplayer.so'],capture_output=True,text=True); print('stub',r.returncode,r.stderr[-600:])
-        for name,src in(('uitest',['uitest','ui']),('avtest',['avtest']),('media_player',['player','ui','av','snd']),('pdf_reader',['reader','ui']),('sndtest',['sndtest','snd']),('gen',['gen']),('calculator',['calc','ui']),('file_manager',['files','ui'])):
-            sr=[(S+'/src/'+x+'.c',uf) for x in src]
+        for name,src in(('media_player',['player','ui','av','snd']),('pdf_reader',['reader','ui']),('calculator',['calc','ui']),('file_manager',['files','ui']),('text_editor',['editor','ui']),('battery_care',['battery','ui']),('charging',['charging','ui']),('clock',['clock','ui']),('calendar',['calendar','ui']),('dictionary',['dict','ui'])):
+            sr=[(S+'/src/'+x+'.c',uf) for x in src+['charge','alarm','calsys']]
             if not all(os.path.exists(x[0]) for x in sr): continue
             o,b=run(sr)
             if b: continue
-            dl=[S+'/../ffb/ff4.a',a,S+'/out/libffplayer.so','-Wl,--allow-shlib-undefined'] if name in('media_player','avtest','sndtest') else [S+'/../ffb/ff5.a',a,'-Wl,--allow-shlib-undefined'] if name=='gen' else []
+            dl=[S+'/../ffb/ff4.a',a,S+'/out/libffplayer.so','-Wl,--allow-shlib-undefined'] if name=='media_player' else []
             r=subprocess.run([Z,'c++',*T,'-s','-no-pie','-Wl,--gc-sections','-Wl,--dynamic-linker=/lib/ld.so.1',*o,a,*dl,'-lpthread','-ldl','-lm','-lrt','-o',S+'/out/'+name],capture_output=True,text=True,errors='replace')
             subprocess.run([Z,'c++',*T,'-no-pie','-Wl,--gc-sections','-Wl,--dynamic-linker=/lib/ld.so.1',*o,a,*dl,'-lpthread','-ldl','-lm','-lrt','-o',S+'/out/'+name+'.sym'],capture_output=True)
             print(name,r.returncode,r.stderr[-2500:],os.path.getsize(S+'/out/'+name) if os.path.exists(S+'/out/'+name) else '')

@@ -69,3 +69,6 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--soft);fo
 .cards img{width:100%;height:auto;display:block;margin-bottom:.7rem}
 .cards strong,.cards span{padding:0 1rem}.cards span{color:var(--soft);font-size:.95rem}
 .hero figure{margin:0}
+.sub{display:flex;flex-wrap:wrap;gap:.3rem .5rem;padding-top:1.2rem}
+.sub a{color:var(--ink);text-decoration:none;font-size:.95rem;padding:.25rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.sub a:hover{text-decoration:underline}.sub [aria-current]{background:var(--ink);color:var(--shell);border-color:var(--ink)}

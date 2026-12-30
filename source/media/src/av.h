@@ -22,3 +22,5 @@ void cues_free(Cues *c); int cues_at(Cues *c,int ms,char *out,int max);
 bool sub_open(const char *path,int stream); void sub_seek(int ms); void sub_close(void); int sub_at(int ms,char *out,int max);
 // Own sound decoding, for songs the console's player cannot play: decoded here and handed over as a WAV stream
 extern volatile int snd_err; extern volatile int64_t snd_bytes,snd_dur; extern int snd_rate; bool snd_start(const char *path,int ms,const char *fifo); void snd_stop(void); bool snd_codec(const char *path,bool video,char *o,int n);
+// Night sound of a film: the picture is handed on as it is, the sound is decoded and made quieter here
+bool film_start(const char *path,int ms,const char *fifo,int track); extern volatile int64_t snd_base; extern int ui_gain;

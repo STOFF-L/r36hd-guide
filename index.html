@@ -3,20 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R36HD guide (R36S clone, board R36S-H.05-V1.2)</title>
-<meta name="description" content="A guide to one specific R36S clone, the R36HD with board R36S-H.05-V1.2: hardware, microSD backup, TreeFrogUI, and free apps for movies, music, PDF, calculations and files.">
+<title>TreeFrogUI apps and guide for the R36HD and similar R36S clones</title>
+<meta name="description" content="Ten free apps for TreeFrogUI handhelds and a simple guide for the R36HD (R36S clone, board R36S-H.05-V1.2): backup, setup, films, PDF and music.">
+<link rel="canonical" href="https://stoff-l.github.io/r36hd-guide/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TreeFrogUI apps and guide for the R36HD and similar R36S clones">
+<meta property="og:description" content="Ten free apps for TreeFrogUI handhelds and a simple guide for the R36HD (R36S clone, board R36S-H.05-V1.2): backup, setup, films, PDF and music.">
+<meta property="og:url" content="https://stoff-l.github.io/r36hd-guide/">
+<meta property="og:image" content="https://stoff-l.github.io/r36hd-guide/images/my-apps.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161a2b'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%2341a56f'/%3E%3Ccircle cx='8' cy='16' r='4' fill='%235b8def'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23dd5a61'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%23e2ab2e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Apps for TreeFrogUI", "softwareVersion": "2.3", "datePublished": "2026-12-30", "operatingSystem": "TreeFrogUI", "applicationCategory": "MultimediaApplication", "url": "https://stoff-l.github.io/r36hd-guide/apps.html", "downloadUrl": "https://stoff-l.github.io/r36hd-guide/downloads/R36HD-Apps.zip", "screenshot": "https://stoff-l.github.io/r36hd-guide/images/my-apps.png", "license": "https://www.gnu.org/licenses/agpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Ten free apps for handheld consoles with TreeFrogUI, tested on the R36HD: movie and music player, PDF reader, text editor, file manager, calculator, battery care, charging screen, clock, calendar and dictionary."}, {"@context": "https://schema.org", "@type": "WebSite", "name": "TreeFrogUI apps and R36HD guide", "url": "https://stoff-l.github.io/r36hd-guide/"}]</script>
 </head>
 <body>
-<div class="bar"><div class="wrap"><a class="home" href="index.html">R36HD guide</a><a href="index.html" aria-current="page">Overview</a><a href="backup.html">Backup</a><a href="apps.html">Install the apps</a><a href="player.html">Movies and Music</a><a href="reader.html">PDF Reader</a><a href="calculator.html">Calculator</a><a href="files.html">File Manager</a></div></div>
+<div class="bar"><div class="wrap"><a class="home" href="index.html">TreeFrogUI apps and R36HD guide</a><a href="index.html" aria-current="page">Overview</a><a href="apps.html">Install or update</a><a href="compatibility.html">Compatibility</a><a href="changes.html">What is new</a><a href="backup.html">Backup</a></div></div>
 <main>
 <div class="wrap hero">
   <div>
-    <h1>The R36HD: a weaker R36S clone that can still do a lot</h1>
-    <p><strong>For one specific clone: R36HD, board <code>R36S-H.05-V1.2</code>.</strong> If yours is different, <a href="#check">check it first</a>.</p>
-    <p class="lead">What is really inside it, how to save its original card, which menu to install, and four free apps that make it more useful.</p>
-    <p><a class="btn" href="#check">Is this my device?</a> <a class="btn alt" href="backup.html">Back up the card first</a></p>
+    <h1>Free apps for TreeFrogUI, and a guide for the R36HD</h1>
+    <p class="lead">A movie player, a PDF reader, a dictionary, world clocks, a charging screen that opens by itself, and five more apps for cheap handhelds with TreeFrogUI. And what is really inside the R36HD, a weaker R36S clone.</p>
+    <p><strong>This page is made for the R36HD with board <code>R36S-H.05-V1.2</code>, and the apps were tested only on it. They may also work on other devices with TreeFrogUI</strong>, such as the R36SX, SF3000, SF3100, SF3500 and GB350, at your own risk. <a href="compatibility.html">See your device</a>.</p>
+    <p><a class="btn" href="apps.html">Get the apps, version 2.3</a> <a class="btn alt" href="apps.html#update-from-an-older-version">Update</a></p>
   </div>
   <nav class="console" aria-label="Contents">
     <div class="screen">
@@ -38,10 +46,10 @@
 
 <section id="check" class="b"><div class="wrap">
   <h2>Check your device</h2>
-  <p>Many different consoles are sold as "R36S". They look almost the same, but inside they can be completely different computers. Software for one can fail on another. <strong>This guide is only for the R36HD with board <code>R36S-H.05-V1.2</code>.</strong> The original R36S appears here only for comparison.</p>
+  <p>Many different consoles are sold as "R36S". They look almost the same, but inside they can be completely different computers. Software for one can fail on another. <strong>The hardware part of this guide is for the R36HD with board <code>R36S-H.05-V1.2</code>.</strong> The original R36S appears here only for comparison.</p>
   <ul>
-    <li><strong>R36HD:</strong> looks like an R36S and has a mini HDMI port on top. The board inside is marked <code>R36S-H.05-V1.2</code>.</li>
-    <li><strong>R36SX:</strong> a close relative without HDMI. It usually shows "R36SX" when it starts.</li>
+    <li><strong>R36HD:</strong> looks like an R36S. The board inside is marked <code>R36S-H.05-V1.2</code>. Do not go by an HDMI port: the console used here has <strong>none</strong>, in spite of its name.</li>
+    <li><strong>R36SX:</strong> a close relative. It usually shows "R36SX" when it starts.</li>
     <li><strong>Original R36S:</strong> has a Rockchip RK3326 chip and runs systems such as ArkOS.</li>
   </ul>
   <div class="note warn"><p><strong>Do not use ArkOS or other R36S systems on the R36HD.</strong> They are made for ARM processors. The R36HD has a MIPS processor and cannot run them.</p></div>
@@ -132,16 +140,23 @@
 </div></section>
 
 <section id="apps" class="r"><div class="wrap">
-  <h2>Four free apps</h2>
-  <p>These apps are made for the R36HD. They appear in TreeFrogUI under <strong>Apps &gt; My Apps</strong>.</p>
+  <h2>Ten free apps</h2>
+  <p>Version 2.3, 30 December 2026. They appear in TreeFrogUI under <strong>Apps &gt; My Apps</strong>. <a href="changes.html">What is new</a></p>
   <div class="cards">
-    <a href="player.html"><img src="images/player.png" width="640" height="480" alt=""><strong>Movies and Music</strong><span>Subtitles, playlists, covers, rare sound types</span></a>
-    <a href="reader.html"><img src="images/reader.png" width="640" height="480" alt=""><strong>PDF Reader</strong><span>PDF, EPUB, text, Markdown</span></a>
-    <a href="calculator.html"><img src="images/calculator.png" width="640" height="480" alt=""><strong>Calculator</strong><span>Graphs, equations, units</span></a>
-    <a href="files.html"><img src="images/files.png" width="640" height="480" alt=""><strong>File Manager</strong><span>Copy, move, delete, rename</span></a>
+    <a href="charging.html"><img src="images/charging.png" width="640" height="480" alt="" loading="lazy"><strong>Charging</strong><span>Opens by itself, time until full</span></a>
+    <a href="player.html"><img src="images/player.png" width="640" height="480" alt="" loading="lazy"><strong>Movies and Music</strong><span>Subtitles, playlists, covers, night volume</span></a>
+    <a href="reader.html"><img src="images/reader.png" width="640" height="480" alt="" loading="lazy"><strong>PDF Reader</strong><span>PDF, EPUB, text, full screen</span></a>
+    <a href="editor.html"><img src="images/editor.png" width="640" height="480" alt="" loading="lazy"><strong>Text Editor</strong><span>Code colours, Markdown, undo</span></a>
+    <a href="files.html"><img src="images/files.png" width="640" height="480" alt="" loading="lazy"><strong>File Manager</strong><span>Copy, move, delete, rename</span></a>
+    <a href="calculator.html"><img src="images/calculator.png" width="640" height="480" alt="" loading="lazy"><strong>Calculator</strong><span>Graphs, equations, units</span></a>
+    <a href="battery.html"><img src="images/battery.png" width="640" height="480" alt="" loading="lazy"><strong>Battery Care</strong><span>Level, time left, care tips</span></a>
+    <a href="clock.html"><img src="images/clock.png" width="640" height="480" alt="" loading="lazy"><strong>Clock</strong><span>World clocks, alarms, set the time</span></a>
+    <a href="calendar.html"><img src="images/calendar.png" width="640" height="480" alt="" loading="lazy"><strong>Calendar</strong><span>English, Persian and Arabic dates</span></a>
+    <a href="dictionary.html"><img src="images/dictionary.png" width="640" height="480" alt="" loading="lazy"><strong>Dictionary</strong><span>127,000 words, works offline</span></a>
   </div>
-  <div class="note warn"><p><strong>Back up first.</strong> The installer offers a full backup of the card before it changes anything.</p></div>
-  <p><a class="btn" href="apps.html">Install the apps</a></p>
+  <p><a href="apps.html#what-the-apps-can-do">What each app can do</a></p>
+  <div class="note warn"><p><strong>Tested only on the R36HD.</strong> They may work on any device with TreeFrogUI, at your own risk. The installer offers a full backup of the card before it changes anything.</p></div>
+  <p><a class="btn" href="apps.html">Install or update</a> <a class="btn alt" href="compatibility.html">Other devices</a></p>
 </div></section>
 
 <section id="media" class="v"><div class="wrap">
@@ -189,11 +204,19 @@
       <li><a href="https://tzubertowski.github.io/TreeFrogUI/guides/folders/">Game folders</a></li>
     </ul></div>
     <div class="r"><h3>Apps</h3><ul>
-      <li><a href="apps.html">Install the apps</a></li>
+      <li><a href="apps.html">Install or update</a></li>
+      <li><a href="compatibility.html">Compatibility</a></li>
+      <li><a href="changes.html">What is new</a></li>
+      <li><a href="charging.html">Charging</a></li>
       <li><a href="player.html">Movies and Music</a></li>
       <li><a href="reader.html">PDF Reader</a></li>
-      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="editor.html">Text Editor</a></li>
       <li><a href="files.html">File Manager</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="battery.html">Battery Care</a></li>
+      <li><a href="clock.html">Clock</a></li>
+      <li><a href="calendar.html">Calendar</a></li>
+      <li><a href="dictionary.html">Dictionary</a></li>
     </ul></div>
     <div class="v"><h3>Music, movies, books</h3><ul>
       <li><a href="#media">Folders and file types</a></li>
@@ -204,8 +227,8 @@
 </div></section>
 </main>
 <footer><div class="wrap">
-<p>This guide is only for the R36HD clone with board R36S-H.05-V1.2. You use it at your own risk, so keep a backup.</p>
-<p>It is a fan project, not connected to TreeFrogUI or the maker of the console. It contains no games. Names and trademarks belong to their owners.</p>
+<p>Apps version 2.3, 30 December 2026. <strong>Tested only on the R36HD with board R36S-H.05-V1.2.</strong> On every device you use the guide and the apps at your own risk, so keep a backup.</p>
+<p>It is a fan project, not connected to TreeFrogUI or the makers of the consoles. It contains no games. Names and trademarks belong to their owners.</p>
 </div></footer>
 </body>
 </html>

@@ -1,0 +1,144 @@
+the|determiner|used before a person or thing that is already known, or that there is only one of|the sun; close the door
+a|determiner|used before a word for one person or thing that is not yet known; "an" before a vowel sound|a book; a doctor
+an|determiner|the form of "a" used before a vowel sound|an apple; an hour
+and|conjunction|joins words or parts of a sentence that belong together|bread and butter
+or|conjunction|joins two or more possibilities|tea or coffee?
+but|conjunction|introduces something that is different from what was just said|small but strong
+nor|conjunction|and not; used after "neither" or another negative|neither hot nor cold
+because|conjunction|for the reason that|We stayed in because it rained.
+although|conjunction|in spite of the fact that|Although it was late, nobody was tired.
+though|conjunction|in spite of the fact that; however|Though old, it still works.
+if|conjunction|on the condition that; whether|If you are cold, close the window.
+unless|conjunction|except if|I will come unless I am ill.
+until|conjunction, preposition|up to the time that|Wait until six.
+till|conjunction, preposition|up to the time that; until|open till late
+while|conjunction|during the time that; although|She read while he cooked.
+whereas|conjunction|but in contrast|He likes tea, whereas I like coffee.
+whether|conjunction|used to speak of a choice between possibilities|I do not know whether to go.
+since|preposition, conjunction|from a time in the past until now; because|I have lived here since May.
+than|conjunction|used to compare two things|older than me
+that|determiner, pronoun, conjunction|the one over there or just spoken of; also joins two parts of a sentence|that house; I know that it is true.
+this|determiner, pronoun|the one here or just about to be spoken of|this week
+these|determiner, pronoun|the ones here; the plural of "this"|these shoes
+those|determiner, pronoun|the ones over there; the plural of "that"|those days
+of|preposition|belonging to, made from, or containing|a cup of tea; the end of the road
+to|preposition|in the direction of; as far as; also used before the basic form of a verb|go to school; I want to sleep.
+from|preposition|starting at; given or sent by|a letter from home
+with|preposition|together with; having; using|cut it with a knife
+without|preposition|not having or not using|tea without sugar
+at|preposition|used for an exact place or time|at the door; at noon
+for|preposition|meant to help or be given to; during a length of time; because of|a gift for you; for two days
+into|preposition|to the inside of; so as to become|He jumped into the water.
+onto|preposition|to a place on the surface of|The cat climbed onto the roof.
+upon|preposition|on; a more formal word|once upon a time
+during|preposition|all through, or at some point in, a period of time|during the night
+between|preposition|in the space or time that separates two things|between one and two o'clock
+among|preposition|in the middle of, or included in, a group|among friends
+amongst|preposition|among|amongst the trees
+against|preposition|touching; opposed to; in a contest with|lean against the wall
+toward|preposition|in the direction of|He walked toward the river.
+towards|preposition|in the direction of|towards evening
+beside|preposition|at the side of; next to|Sit beside me.
+beneath|preposition|under; lower than|beneath the bridge
+despite|preposition|without being stopped by|We went out despite the rain.
+except|preposition|not including|every day except Sunday
+concerning|preposition|about|a question concerning money
+regarding|preposition|about|news regarding the trip
+via|preposition|by way of; by means of|to Rome via Paris
+per|preposition|for each|60 kilometres per hour
+versus|preposition|against; compared with|cost versus quality
+throughout|preposition|in every part of; from start to end of|throughout the year
+within|preposition|inside; before the end of|within an hour
+I|pronoun|the person who is speaking or writing|I am here.
+me|pronoun|the person speaking, as the object|Help me.
+my|determiner|belonging to me|my name
+mine|pronoun|the one that belongs to me|This seat is mine.
+myself|pronoun|the person speaking, when I both do and receive the action|I hurt myself.
+you|pronoun|the person or people spoken to|Are you ready?
+your|determiner|belonging to you|your hands
+yours|pronoun|the one that belongs to you|Is this yours?
+yourself|pronoun|the person spoken to, as both doer and receiver|Look after yourself.
+he|pronoun|a man, boy or male animal already spoken of|He is my brother.
+him|pronoun|a male person or animal already spoken of, as the object|I saw him.
+his|determiner, pronoun|belonging to him|his coat
+himself|pronoun|a male person or animal, as both doer and receiver|He taught himself.
+she|pronoun|a woman, girl or female animal already spoken of|She sings well.
+her|pronoun, determiner|a female person or animal as the object; belonging to her|I know her; her bag
+hers|pronoun|the one that belongs to her|The bag is hers.
+herself|pronoun|a female person or animal, as both doer and receiver|She cut herself.
+it|pronoun|a thing, animal or idea already spoken of; also used for time and weather|It is raining.
+its|determiner|belonging to it|The dog wagged its tail.
+itself|pronoun|a thing or animal, as both doer and receiver|The cat washed itself.
+we|pronoun|the speaker and one or more other people|We are friends.
+us|pronoun|the speaker and others, as the object|Come with us.
+our|determiner|belonging to us|our house
+ours|pronoun|the one that belongs to us|That car is ours.
+ourselves|pronoun|the speaker and others, as both doers and receivers|We enjoyed ourselves.
+they|pronoun|people or things already spoken of; also one person whose sex is not named|They are late.
+them|pronoun|people or things already spoken of, as the object|I like them.
+their|determiner|belonging to them|their garden
+theirs|pronoun|the one that belongs to them|The fault was theirs.
+themselves|pronoun|people or things, as both doers and receivers|They hid themselves.
+who|pronoun|which person; also joins facts about a person|Who is there? the man who called
+whom|pronoun|which person, as the object; formal|To whom did you speak?
+whose|determiner, pronoun|belonging to which person|Whose keys are these?
+what|pronoun, determiner|which thing or things; the thing that|What is this?
+which|pronoun, determiner|what one or ones out of a group; also joins facts about a thing|Which way?
+when|adverb, conjunction|at what time; at the time that|When does it start?
+where|adverb, conjunction|in or to what place|Where are you?
+why|adverb|for what reason|Why did you stop?
+how|adverb|in what way; to what degree|How does it work? how far
+whatever|pronoun|anything that; no matter what|Take whatever you need.
+whoever|pronoun|any person who|Whoever is last closes the door.
+whichever|pronoun, determiner|any one that; no matter which|Choose whichever you like.
+whenever|conjunction|at any time that; every time that|Come whenever you want.
+wherever|conjunction|in or to any place that|Sit wherever you like.
+anybody|pronoun|any person|Is anybody home?
+anyone|pronoun|any person|Anyone can learn it.
+anything|pronoun|any thing|Did you see anything?
+everybody|pronoun|every person|Everybody laughed.
+everyone|pronoun|every person|Everyone knows it.
+everything|pronoun|all things|Everything is ready.
+somebody|pronoun|a person not known or not named|Somebody knocked.
+someone|pronoun|a person not known or not named|Ask someone else.
+something|pronoun|a thing not known or not named|I heard something.
+nobody|pronoun|no person|Nobody came.
+none|pronoun|not one; not any|None of them fits.
+neither|determiner, pronoun|not one and not the other of two|Neither answer is right.
+either|determiner, pronoun|one or the other of two|Either day is fine.
+both|determiner, pronoun|the two together|both hands
+each|determiner, pronoun|every one, seen one by one|a present for each child
+every|determiner|all the members of a group, without exception|every morning
+some|determiner|an amount or number that is not exact|some milk; some people
+any|determiner|one or some, no matter which; used in questions and negatives|Is there any bread?
+another|determiner, pronoun|one more; a different one|another cup
+other|determiner|different from the one spoken of; the second of two|the other side
+such|determiner|of this or that kind; so great|such a day
+be|verb|to exist; to have a quality, a place or a name (am, is, are, was, were, been)|I want to be a doctor.
+am|verb|the form of "be" used with "I"|I am tired.
+is|verb|the form of "be" used with he, she, it or one thing|She is at home.
+are|verb|the form of "be" used with you, we and they|We are ready.
+was|verb|the past form of "be" used with I, he, she and it|It was cold.
+were|verb|the past form of "be" used with you, we and they|They were happy.
+can|verb|to be able to; to be allowed to|She can swim.
+could|verb|the past form of "can"; also used for polite requests and for what is possible|Could you help me?
+may|verb|to be allowed to; to be possible|It may rain.
+might|verb|to be possible, but not certain|I might be late.
+must|verb|to have to; to be very likely|You must stop at the red light.
+shall|verb|used with "I" and "we" for the future or to make an offer|Shall we go?
+should|verb|used to say what is right or what is expected|You should rest.
+will|verb|used to speak about the future or about being willing|I will call you.
+would|verb|the past form of "will"; used for things that are imagined, and for polite wishes|I would like some water.
+ought|verb|used with "to" to say what is right|You ought to see a doctor.
+cannot|verb|is not able to; is not allowed to|I cannot hear you.
+hello|exclamation|used to greet a person or to answer the telephone|Hello, how are you?
+hi|exclamation|an informal greeting|Hi, everybody!
+oh|exclamation|shows surprise, joy, pain or that one has understood|Oh, I see.
+please|exclamation|used to ask for something politely|A ticket, please.
+thanks|exclamation|used to show that one is grateful|Thanks for your help.
+yes|exclamation|used to agree or to give a positive answer|Yes, I do.
+no|exclamation, determiner|used to refuse or to give a negative answer; not any|No, thank you; no money
+goodbye|exclamation|used when leaving or when somebody leaves|Goodbye, see you soon.
+selfie|noun|a photograph that a person takes of themselves, usually with a mobile phone|
+covid|noun|an infectious disease caused by a coronavirus first found in 2019; COVID-19|
+blockchain|noun|a list of records shared by many computers and linked so that old records cannot be changed unnoticed|

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock for TreeFrogUI (R36HD and similar handhelds)</title>
+<meta name="description" content="Clock app for TreeFrogUI handhelds such as the R36HD: set the date and time, world clocks, alarms, timer, stopwatch, and why the clock can be wrong.">
+<link rel="canonical" href="https://stoff-l.github.io/r36hd-guide/clock.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clock for TreeFrogUI (R36HD and similar handhelds)">
+<meta property="og:description" content="Clock app for TreeFrogUI handhelds such as the R36HD: set the date and time, world clocks, alarms, timer, stopwatch, and why the clock can be wrong.">
+<meta property="og:url" content="https://stoff-l.github.io/r36hd-guide/clock.html">
+<meta property="og:image" content="https://stoff-l.github.io/r36hd-guide/images/clock.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161a2b'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%2341a56f'/%3E%3Ccircle cx='8' cy='16' r='4' fill='%235b8def'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23dd5a61'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%23e2ab2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="wrap"><a class="home" href="index.html">TreeFrogUI apps and R36HD guide</a><a href="index.html">Overview</a><a href="apps.html">Install or update</a><a href="compatibility.html">Compatibility</a><a href="changes.html">What is new</a><a href="backup.html">Backup</a></div></div>
+<main>
+<div class="wrap"><nav class="sub" aria-label="App guides"><a href="charging.html">Charging</a><a href="player.html">Movies and Music</a><a href="reader.html">PDF Reader</a><a href="editor.html">Text Editor</a><a href="files.html">File Manager</a><a href="calculator.html">Calculator</a><a href="battery.html">Battery Care</a><a href="clock.html" aria-current="page">Clock</a><a href="calendar.html">Calendar</a><a href="dictionary.html">Dictionary</a></nav></div>
+<div class="wrap hero">
+  <div><h1>Clock</h1><p class="lead">World clocks with beautiful faces, alarms, timer and stopwatch. It also sets the date and time of the console.</p><p><strong>Tested only on the R36HD.</strong> Other devices with TreeFrogUI: <a href="compatibility.html">may work, at your own risk</a>.</p><p><a class="btn" href="apps.html">Install or update</a> <a class="btn alt" href="#buttons">Buttons</a></p>
+  <ul><li><a href="#install-and-open">Install and open</a></li><li><a href="#first-use">First use</a></li><li><a href="#why-the-clock-can-be-wrong">Why the clock can be wrong</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#clock-faces">Clock faces</a></li><li><a href="#world-clocks">World clocks</a></li><li><a href="#alarms">Alarms</a></li><li><a href="#volume-light-and-screen">Volume, light and screen</a></li><li><a href="#what-was-tested">What was tested</a></li></ul></div>
+  <figure><img src="images/clock.png" width="640" height="480" alt="Six world clocks with different faces: New York, London, Paris, Dubai, Tokyo, Sydney"></figure>
+</div>
+<section id="install-and-open" class="b"><div class="wrap">
+<h2>Install and open</h2>
+<p>Install or update the apps: <a href="apps.html">step by step</a>. Then open:</p>
+<ul><li><strong>Apps &gt; My Apps &gt; Clock</strong></li></ul>
+<p>My Apps is near the end of the Apps list: open Apps and press Down until you see it.</p>
+</div></section>
+<section id="first-use" class="b"><div class="wrap">
+<h2>First use</h2>
+<ol><li>The app asks for the date and the time. Left / Right chooses a number, Up / Down changes it, <strong>A</strong> sets it.</li><li>Choose the city nearest to you. The world clocks need it, and the app then knows when summer time starts and ends.</li></ol>
+<p>Later you set the time with <strong>X</strong> on the page Clock.</p>
+</div></section>
+<section id="why-the-clock-can-be-wrong" class="b"><div class="wrap">
+<h2>Why the clock can be wrong</h2>
+<p>The console has no clock with its own battery. While it is switched off, nothing counts the time. So <strong>no app can know the exact time after a shutdown</strong>. These things help:</p>
+<div class="scroll"><table><thead><tr><th scope="col">What</th><th scope="col">How it helps</th></tr></thead><tbody><tr><td>The time is stored on the card</td><td>every 5 minutes, and when an app closes. The next start goes on from there, not from an old date.</td></tr><tr><td><strong>SET THE CLOCK.bat</strong> on the computer</td><td>puts the computer's time on the card. INSTALL and UPDATE do it too. On Linux: <code>bash install.sh clock</code>.</td></tr><tr><td>Newer files on the card</td><td>if a computer wrote a file later than the clock says, the app offers that time</td></tr><tr><td><strong>Y &gt; Keeping the time &gt; Add at every start</strong></td><td>moves the clock forward at each start by a time you choose, about as long as the console is usually off. It is a guess.</td></tr><tr><td><strong>X</strong> on the page Clock</td><td>set it by hand. This is the exact way.</td></tr></tbody></table></div>
+</div></section>
+<section id="buttons" class="b"><div class="wrap">
+<h2>Buttons</h2>
+<p><strong>L1 / R1</strong> changes the page, <strong>Y</strong> opens the menu, <strong>B</strong> closes the app.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Page</th><th scope="col">Buttons</th></tr></thead><tbody><tr><td><strong>Clock</strong></td><td>Left / Right: another face. X: set the time. A: only the clock, on the full screen.</td></tr><tr><td><strong>World</strong></td><td>D-pad: choose a city. X: add a city. L2 / R2: another face for this city. A: full screen. Y: remove or move it.</td></tr><tr><td><strong>Alarm</strong></td><td>A: new alarm, or change it. X: on or off. Y: delete it.</td></tr><tr><td><strong>Timer</strong></td><td>Left / Right: choose the minutes, "..." for your own time. A: start, pause. X: stop.</td></tr><tr><td><strong>Stopwatch</strong></td><td>A: start, stop. X: round, or back to zero.</td></tr></tbody></table></div>
+<p>On the full screen, X changes between the clock face and big numbers.</p>
+</div></section>
+<section id="clock-faces" class="b"><div class="wrap">
+<h2>Clock faces</h2>
+<p>Midnight, Emerald, Pilot, Royal, Neon, Sunset, Ocean, Rose, Classic, Station, Forest and Simple. Most of them are dark. Each city in the world clocks can have its own face.</p>
+</div></section>
+<section id="world-clocks" class="b"><div class="wrap">
+<h2>World clocks</h2>
+<p>Up to 24 favourite cities out of 84, with their summer time. Each one shows a small analogue clock, the time, and how many hours it is ahead or behind. The rules are from 2026. If a country changes them later, the app needs an update.</p>
+</div></section>
+<section id="alarms" class="b"><div class="wrap">
+<h2>Alarms</h2>
+<ul><li>Once, or on the days of the week you choose. Four sounds: Beep, Bell, Gentle, Rooster.</li><li>An alarm rings while the console is on and <strong>one of these ten apps is open</strong>, also with the screen off (SELECT + X).</li><li><strong>It cannot switch the console on.</strong> It does not ring in games or in the TreeFrogUI menu. Do not rely on it for something important.</li><li>Music or a film stops for the alarm and then goes on.</li><li>If the console was off or in a game, the next app you open tells you about the missed alarm.</li></ul>
+<p>Timer and stopwatch go on while you use the other apps, until the console is switched off.</p>
+</div></section>
+<section id="volume-light-and-screen" class="b"><div class="wrap">
+<h2>Volume, light and screen</h2>
+<p>These buttons work in all apps:</p>
+<div class="scroll"><table><thead><tr><th scope="col">Buttons</th><th scope="col">What they do</th></tr></thead><tbody><tr><td><strong>SELECT + Up / Down</strong></td><td>volume in small steps</td></tr><tr><td>SELECT + Left / Right</td><td>light of the screen</td></tr><tr><td><strong>SELECT + X</strong></td><td>screen off, the sound goes on. Any button switches it on again.</td></tr><tr><td>START + SELECT</td><td>close the app</td></tr></tbody></table></div>
+<p><strong>Y &gt; Screen, sound and version</strong> shows the same settings and the version of the apps. There you can also switch off the thin bar at the top (time and battery) or only the per cent number.</p>
+<p>An <strong>alarm</strong>, a timer or a reminder from the <a href="clock.html">Clock</a> and the <a href="calendar.html">Calendar</a> also rings while this app is open. Press <strong>A</strong> to stop it, or <strong>X</strong> for 5 minutes more.</p>
+</div></section>
+<section id="what-was-tested" class="b"><div class="wrap">
+<h2>What was tested</h2>
+<p>The apps were tested on one console only, an R36HD with board <code>R36S-H.05-V1.2</code>. What is new since version 1.0 was tested in an emulator and <strong>still needs tests on real consoles</strong>. In the emulator, an alarm was rung in all ten apps, also during music and a film. The sound itself, and how well the time is kept, need a test on a real console.</p>
+<p>If something is wrong, open an issue on GitHub and attach the file <code>apps\clock\data\log.txt</code> from your card.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<p>Apps version 2.3, 30 December 2026. <strong>Tested only on the R36HD with board R36S-H.05-V1.2.</strong> On every device you use the guide and the apps at your own risk, so keep a backup.</p>
+<p>It is a fan project, not connected to TreeFrogUI or the makers of the consoles. It contains no games. Names and trademarks belong to their owners.</p>
+</div></footer>
+</body>
+</html>

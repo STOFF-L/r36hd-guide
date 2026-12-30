@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the four apps. Run it in Git Bash on Windows from this folder. See README.md for what must be here first.
+# Builds the ten apps. Run it in Git Bash on Windows from this folder. See README.md for what must be here first.
 set -e
 cd "$(dirname "$0")"; ROOT=$PWD; Z=$ROOT/dl/mupdf/thirdparty/zlib
 mkdir -p ffb/zl; cd ffb/zl

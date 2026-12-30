@@ -1,7 +1,7 @@
-# R36HD Apps: installer. INSTALL.bat and UNDO.bat start this file.
+# TreeFrogUI Apps: installer. INSTALL.bat, UPDATE.bat, UNDO.bat and SET THE CLOCK.bat start this file.
 # Order: find the card, back it up, copy the apps, check every copied file. It never formats or repairs a card.
 param(
-    [ValidateSet('install', 'undo')][string]$Mode = 'install',
+    [ValidateSet('install', 'update', 'undo', 'clock')][string]$Mode = 'install',
     [string]$Card = '',                                             # e.g. E:
     [ValidateSet('', 'full', 'quick', 'none')][string]$Backup = '', # empty = ask
     [string]$BackupTo = '',
@@ -14,7 +14,16 @@ $list = @(
     @{ Id = 'media-player'; Name = 'Movies and Music'; Program = 'video_player' },
     @{ Id = 'pdf-reader'; Name = 'PDF Reader'; Program = 'ebook' },
     @{ Id = 'calculator'; Name = 'Calculator'; Program = '' },
-    @{ Id = 'file-manager'; Name = 'File Manager'; Program = '' })
+    @{ Id = 'file-manager'; Name = 'File Manager'; Program = '' },
+    @{ Id = 'text-editor'; Name = 'Text Editor'; Program = '' },
+    @{ Id = 'battery-care'; Name = 'Battery Care'; Program = '' },
+    @{ Id = 'charging'; Name = 'Charging'; Program = '' },
+    @{ Id = 'clock'; Name = 'Clock'; Program = '' },
+    @{ Id = 'calendar'; Name = 'Calendar'; Program = '' },
+    @{ Id = 'dictionary'; Name = 'Dictionary'; Program = '' })
+$retired = @(@{ Id = 'usb-connection'; Name = 'USB Connection' })   # was in 2.0 and 2.1, taken out: nobody could show that the cable is harmless
+$light = 'clock', 'calendar', 'dictionary', 'charging'   # these do not need the big font for Chinese, Japanese and Korean
+$new = '@VERSION@'
 
 function Say($text, $colour = 'Gray') { Write-Host $text -ForegroundColor $colour }
 function Ask($question, $default) { if ($Yes) { return $default }; $a = (Read-Host "$question [$default]").Trim(); if ($a) { $a } else { $default } }
@@ -22,8 +31,19 @@ function Is-Card($root) { (Test-Path -LiteralPath "$root\cubegm\rockbox.sh") -an
 function Is-Program($p) { $s = [IO.File]::OpenRead($p); try { $b = New-Object byte[] 4; [void]$s.Read($b, 0, 4); return ($b[0] -eq 0x7F -and $b[1] -eq 0x45 -and $b[2] -eq 0x4C -and $b[3] -eq 0x46) } finally { $s.Close() } }
 function Copy-Checked($from, $to) {
     [void][IO.Directory]::CreateDirectory((Split-Path -Parent $to))
-    [IO.File]::Copy($from, $to, $true)
-    if ((Get-FileHash -LiteralPath $from).Hash -ne (Get-FileHash -LiteralPath $to).Hash) { throw "Copied wrongly: $to" }
+    $hash = (Get-FileHash -LiteralPath $from).Hash
+    if ((Test-Path -LiteralPath $to) -and (Get-Item -LiteralPath $to -Force).Length -eq (Get-Item -LiteralPath $from -Force).Length -and (Get-FileHash -LiteralPath $to).Hash -eq $hash) { return }   # already the same
+    $tmp = "$to.new~"   # the old file stays until the new one is complete and checked
+    [IO.File]::Copy($from, $tmp, $true)
+    if ((Get-FileHash -LiteralPath $tmp).Hash -ne $hash) { Remove-IfThere $tmp; throw "Copied wrongly: $to" }
+    Remove-IfThere $to
+    [IO.File]::Move($tmp, $to)
+}
+function Version-On($root, $a) {   # '' = not installed; version 1.0 had no version file
+    $d = "$root\apps\$($a.Id)"
+    if (-not (Test-Path -LiteralPath "$d\run.sh")) { return '' }
+    if (Test-Path -LiteralPath "$d\version.txt") { $v = [IO.File]::ReadAllText("$d\version.txt").Trim(); if ($v -match '^\d+(\.\d+)+$') { return $v } }
+    return '1.0'
 }
 function Remove-IfThere($p) { if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force } }
 function Set-MenuName($file, $name) {
@@ -37,8 +57,44 @@ function Set-MenuName($file, $name) {
     return ($new -match '"app\.rockbox"')
 }
 
+function Set-Helper($root, $on) {   # one line in TreeFrogUI's start file starts the small helpers in apps\system: battery picture, Charging, back to My Apps
+    $f = "$root\cubegm\zhijack.sh"; if (-not (Test-Path -LiteralPath $f)) { return $false }
+    $enc = [Text.Encoding]::GetEncoding(28591); $old = $enc.GetString([IO.File]::ReadAllBytes($f))
+    $clean = [regex]::Replace($old, '(?m)^[^\n]*# MY-APPS[^\n]*\n', ''); $new = $clean; $ok = $true
+    if ($on) {
+        $ok = [regex]::Matches($clean, '(?m)^ITER=0\r?$').Count -eq 1
+        $line = '[ -f /mnt/sdcard/apps/system/watch.sh ] && /bin/sh /mnt/sdcard/apps/system/watch.sh >/dev/null 2>&1 & [ -f /mnt/sdcard/apps/system/menu.sh ] && cp /mnt/sdcard/apps/system/menu.sh /tmp/tfm_menu && [ "$(tail -n 1 /tmp/tfm_menu)" = "# end" ] && chmod 700 /tmp/tfm_menu && PICOARCH=/tmp/tfm_menu # MY-APPS'
+        if ($ok) { $new = [regex]::Replace($clean, '(?m)^ITER=0(\r?)$', { param($m) "$line`nITER=0$($m.Groups[1].Value)" }) }
+    }
+    if ($new -cne $old) {
+        $tmp = [IO.Path]::GetTempFileName()
+        try {
+            if ($on) { [IO.File]::WriteAllBytes($tmp, $enc.GetBytes($clean)); Copy-Checked $tmp "$f.original" }
+            [IO.File]::WriteAllBytes($tmp, $enc.GetBytes($new)); Copy-Checked $tmp $f
+        } finally { Remove-IfThere $tmp }
+    }
+    if (-not $on) { Remove-IfThere "$f.original" }
+    return $ok
+}
+function Remove-App($root, $a) {   # the folder "data" with the settings stays
+    Remove-IfThere "$root\roms\rockbox\$($a.Name).app"; Remove-IfThere "$root\roms\rockbox\.res\$($a.Name).png"
+    $d = "$root\apps\$($a.Id)"
+    if (Test-Path -LiteralPath $d) {
+        Get-ChildItem -LiteralPath $d -Force | Where-Object { $_.Name -ne 'data' } | Remove-Item -Recurse -Force -Confirm:$false
+        if (-not @(Get-ChildItem -LiteralPath $d -Force).Count) { Remove-Item -LiteralPath $d -Force }
+    }
+}
+
+function Set-Clock($root) {   # the console has no clock that runs while it is off: it starts with the time in this file
+    $t = (Get-Date).AddMinutes(1)   # the card needs about a minute to get back into the console
+    $s = $t.ToString('yyyy-MM-dd HH:mm:ss', [Globalization.CultureInfo]::InvariantCulture) + "`n"
+    [void][IO.Directory]::CreateDirectory("$root\apps")
+    foreach ($f in "$root\cubegm\time_save.txt", "$root\apps\set-time.txt") { [IO.File]::WriteAllText($f, $s, [Text.Encoding]::ASCII); if ([IO.File]::ReadAllText($f) -cne $s) { throw "Written wrongly: $f" } }
+    Say "The clock of the console will start with the computer's time: $($s.Substring(0, 16))"
+}
+
 function Backup-Card($root, $kind) {
-    $default = Join-Path $env:USERPROFILE ('R36HD SD card backup\' + (Get-Date -Format 'yyyy-MM-dd HH-mm-ss'))
+    $default = Join-Path $env:USERPROFILE ('TreeFrogUI SD card backup\' + (Get-Date -Format 'yyyy-MM-dd HH-mm-ss'))
     $to = if ($BackupTo) { $BackupTo } else { Ask "`nFolder for the backup? Press Enter for this one" $default }
     $to = [IO.Path]::GetFullPath($to).TrimEnd('\')
     if (($to + '\').StartsWith([IO.Path]::GetFullPath("$root\"), 'OrdinalIgnoreCase')) { throw 'The backup must be on the computer, not on the card itself.' }
@@ -54,7 +110,7 @@ function Backup-Card($root, $kind) {
             } else { $jobs += , @($d.Name, $true) }
         }
     } else {
-        foreach ($d in 'cubegm\saves', 'cubegm\cores\.pcsx4all', 'picoarch', 'frogui\lang') { if (Test-Path -LiteralPath "$root\$d") { $jobs += , @($d, $true) } }
+        foreach ($d in 'cubegm\saves', 'cubegm\cores\.pcsx4all', 'picoarch', 'frogui\lang', 'apps', 'roms\rockbox') { if (Test-Path -LiteralPath "$root\$d") { $jobs += , @($d, $true) } }
         foreach ($d in '', 'cubegm', 'frogui') { $jobs += , @($d, $false) }
     }
     Say 'Measuring ...'
@@ -85,22 +141,25 @@ function Backup-Card($root, $kind) {
 }
 
 function Install-Apps($root, $chosen) {
+    $had = @($list | Where-Object { Version-On $root $_ }).Count
     $from = Join-Path $here 'card'
-    if (-not (Test-Path -LiteralPath $from)) { throw 'The folder "files\card" is missing. Unpack the whole ZIP first, then start INSTALL.bat again.' }
+    if (-not (Test-Path -LiteralPath $from)) { throw 'The folder "files\card" is missing. Unpack the whole ZIP first, then start again.' }
     $text = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$root\cubegm\cores\frogui_libretro.so"))
     if (-not $text.Contains('app.rockbox')) { throw 'This version of TreeFrogUI has no Rockbox entry in its Apps list. Update TreeFrogUI first. Nothing was changed.' }
     $copy = @()
     foreach ($a in $chosen) {
         foreach ($f in Get-ChildItem -LiteralPath "$from\apps\$($a.Id)" -Recurse -File) { $copy += , @($f.FullName, ($root + $f.FullName.Substring($from.Length))) }
-        foreach ($f in Get-ChildItem -LiteralPath (Join-Path $here 'fonts') -File) { $copy += , @($f.FullName, "$root\apps\$($a.Id)\fonts\$($f.Name)") }
+        foreach ($f in Get-ChildItem -LiteralPath (Join-Path $here 'fonts') -File) { if ($light -contains $a.Id -and $f.Name -like 'DroidSans*') { continue }; $copy += , @($f.FullName, "$root\apps\$($a.Id)\fonts\$($f.Name)") }
         foreach ($f in "roms\rockbox\$($a.Name).app", "roms\rockbox\.res\$($a.Name).png") { $copy += , @("$from\$f", "$root\$f") }
         if ($a.Id -eq 'pdf-reader') { foreach ($f in Get-ChildItem -LiteralPath "$from\roms\Ebook" -File) { if (-not (Test-Path -LiteralPath "$root\roms\Ebook\$($f.Name)")) { $copy += , @($f.FullName, "$root\roms\Ebook\$($f.Name)") } } }
     }
+    foreach ($f in Get-ChildItem -LiteralPath "$from\apps\system" -File) { $copy += , @($f.FullName, "$root\apps\system\$($f.Name)") }
     $copy += , @("$from\apps\my-apps.sh", "$root\apps\my-apps.sh"); $copy += , @("$from\roms\rockbox\Rockbox.app", "$root\roms\rockbox\Rockbox.app")
     $size = 0; foreach ($c in $copy) { $size += (Get-Item -LiteralPath $c[0]).Length }
     if ($size + 60MB -gt (New-Object IO.DriveInfo ([IO.Path]::GetPathRoot("$root\"))).AvailableFreeSpace) { throw 'Not enough room on the card. Nothing was copied.' }
     Say ("`nCopying {0} files, {1:n0} MB. Do not take the card out." -f $copy.Count, ($size / 1MB)) 'Cyan'
     foreach ($c in $copy) { Copy-Checked $c[0] $c[1] }
+    Remove-IfThere "$root\apps\charging\watch.sh"; Remove-IfThere "$root\apps\charging\charge_watch"   # they are in apps\system since 2.3
     foreach ($d in 'roms\videos', 'roms\music', 'roms\Ebook') { [void][IO.Directory]::CreateDirectory("$root\$d") }
     # TreeFrogUI's own entries Videos, Music and Ebook Reader open the new apps. The original programs stay next to them.
     foreach ($a in $chosen | Where-Object { $_.Program }) {
@@ -123,7 +182,12 @@ function Install-Apps($root, $chosen) {
         } catch { Say "The name could not be changed in $($l.Name): $($_.Exception.Message)" 'Yellow' }
     }
     if (-not $names) { Say 'The Apps list still shows the old name "Rockbox". Your apps are in there.' 'Yellow' }
-    Say "`nREADY. All files were checked." 'Green'
+    foreach ($a in $retired) { if (Test-Path -LiteralPath "$root\apps\$($a.Id)\run.sh") { Remove-App $root $a; Say "$($a.Name) was taken out: it is not proven that the cable is harmless. Use a card reader." 'Yellow' } }
+    if (-not (Set-Helper $root $true)) { Say 'This version of TreeFrogUI starts differently. The apps work, but the big battery picture stays, Charging does not open by itself and the menu does not return to My Apps.' 'Yellow' }
+    Copy-Checked "$from\apps\version.txt" "$root\apps\version.txt"
+    Say "`nREADY. All files were checked. Version on the card: $new" 'Green'
+    Set-Clock $root
+    if ($had) { Say 'Your settings, bookmarks, playlists and positions were kept.' }
     Say "1. Windows: right-click the card, choose Eject, then take it out.`n2. Console: open Apps, press Down until you see My Apps."
     Say "`nWhere to put your files on the card:`n  roms\videos   films, with subtitles next to them`n  roms\music    songs`n  roms\Ebook    PDF, books, text, Markdown"
 }
@@ -153,16 +217,12 @@ function Undo-Apps($root) {
         }
         Remove-IfThere $k.FullName
     }
-    foreach ($a in $list) {
-        Remove-IfThere "$root\roms\rockbox\$($a.Name).app"; Remove-IfThere "$root\roms\rockbox\.res\$($a.Name).png"
-        $d = "$root\apps\$($a.Id)"
-        if (Test-Path -LiteralPath $d) {
-            Get-ChildItem -LiteralPath $d -Force | Where-Object { $_.Name -ne 'data' } | Remove-Item -Recurse -Force -Confirm:$false
-        }
-    }
-    Remove-IfThere "$root\roms\rockbox\Rockbox.app"; Remove-IfThere "$root\apps\my-apps.sh"
+    [void](Set-Helper $root $false)
+    foreach ($a in $list + $retired) { Remove-App $root $a }
+    Remove-IfThere "$root\roms\rockbox\Rockbox.app"; Remove-IfThere "$root\apps\my-apps.sh"; Remove-IfThere "$root\apps\version.txt"; Remove-IfThere "$root\apps\set-time.txt"
+    foreach ($x in 'watch.sh', 'menu.sh', 'back.so', 'charge_watch') { Remove-IfThere "$root\apps\system\$x" }
     # empty folders go, everything that still holds something stays
-    foreach ($d in "$root\roms\rockbox\.res", "$root\apps\original names", ($list | ForEach-Object { "$root\apps\$($_.Id)" }), "$root\apps") {
+    foreach ($d in "$root\apps\system", "$root\roms\rockbox\.res", "$root\apps\original names", ($list | ForEach-Object { "$root\apps\$($_.Id)" }), "$root\apps") {
         foreach ($x in $d) { if ((Test-Path -LiteralPath $x) -and -not @(Get-ChildItem -LiteralPath $x -Force).Count) { Remove-Item -LiteralPath $x -Force } }
     }
     Say "`nDONE. TreeFrogUI is as it was before." 'Green'
@@ -170,7 +230,7 @@ function Undo-Apps($root) {
 }
 
 try {
-    Say $(if ($Mode -eq 'undo') { 'R36HD Apps: remove the apps' } else { 'R36HD Apps: install' }) 'Cyan'
+    Say "Apps for TreeFrogUI, version ${new}: $(if ($Mode -eq 'undo') { 'remove the apps' } elseif ($Mode -eq 'clock') { 'set the clock' } else { $Mode })" 'Cyan'
     if ($Card) {
         $root = $Card.TrimEnd('\'); if (-not (Is-Card $root)) { throw "There is no TreeFrogUI on $root" }
     } else {
@@ -185,21 +245,39 @@ try {
         Say "`nWARNING: Windows reports errors on this card. Writing to it can damage other files. Make a full backup. A new card is safer.`nThis program repairs nothing." 'Yellow'
         if ((Ask 'Continue? y or n' 'n') -notmatch '^[yY]') { throw 'You chose not to continue. Nothing was changed.' }
     }
+    if ($Mode -eq 'clock') {
+        Set-Clock $root
+        Say "`nREADY. Eject the card, put it into the console and switch it on soon. It can be a minute wrong.`nCorrect it in the app Clock with the button X." 'Green'; exit 0
+    }
     if ($Mode -eq 'undo') {
-        if ((Ask 'Remove the four apps and bring back the original ones? y or n' 'y') -notmatch '^[yY]') { throw 'Nothing was changed.' }
+        if ((Ask 'Remove the apps and bring back the original ones? y or n' 'y') -notmatch '^[yY]') { throw 'Nothing was changed.' }
         Undo-Apps $root; exit 0
     }
+    # what is on the card, and what would change
+    $here2 = @(); Say ''
+    foreach ($a in $list) {
+        $v = Version-On $root $a
+        if ($v) { $here2 += $a; if ([version]$v -gt [version]$new) { $newer = $true } }
+        Say ('  {0,-18} {1}' -f $a.Name, $(if (-not $v) { "not on the card  (new: $new)" } elseif ([version]$v -lt [version]$new) { "$v  ->  $new" } else { "$v" })) $(if ($v -and [version]$v -ge [version]$new) { 'DarkGray' } else { 'White' })
+    }
+    if ($newer -and (Ask "`nThe card has a NEWER version than this download. Go back to ${new}? y or n" 'n') -notmatch '^[yY]') { throw 'The card has a newer version than this download. Nothing was changed.' }
+    if ($Mode -eq 'update' -and -not $here2.Count) { Say "`nThere are no apps on this card yet, so this is a first installation." 'Yellow'; $Mode = 'install' }
     $kind = $Backup
     if (-not $kind) {
         Say "`nBACK UP FIRST. If something goes wrong, only a backup brings your games and saved games back." 'Yellow'
-        Say "  1  Full backup of all files (recommended)`n  2  Quick backup: only saved games, settings and the files that are changed`n  3  No backup, I already have one"
-        do { $c = Ask 'Your choice: 1, 2 or 3' '1' } until ($c -match '^[123]$')
+        Say "  1  Full backup of all files$(if ($Mode -eq 'install') { ' (recommended)' })`n  2  Quick backup: only saved games, settings, the apps and the files that are changed`n  3  No backup, I already have one"
+        do { $c = Ask 'Your choice: 1, 2 or 3' $(if ($Mode -eq 'update') { '2' } else { '1' }) } until ($c -match '^[123]$')
         $kind = @{ '1' = 'full'; '2' = 'quick'; '3' = 'none' }[$c]
     }
     $pick = $Apps
+    if (-not $pick -and $Mode -eq 'update') {
+        $nums = @(1..$list.Count | Where-Object { $here2 -contains $list[$_ - 1] }); $add = @(1..$list.Count | Where-Object { $nums -notcontains $_ })
+        if ($add.Count -and (Ask "`nAlso add the apps you do not have yet ($(($add | ForEach-Object { $list[$_ - 1].Name }) -join ', '))? y or n" 'y') -match '^[yY]') { $nums += $add }
+        $pick = $nums -join ','
+    }
     if (-not $pick) {
-        Say "`nWhich apps?"; for ($i = 0; $i -lt $list.Count; $i++) { Say ('  {0}  {1}' -f ($i + 1), $list[$i].Name) }
-        do { $pick = Ask 'Press Enter for all, or type numbers, for example 1,3' '1,2,3,4' } until ($pick -match '^\s*[1-4](\s*,\s*[1-4])*\s*$')
+        Say "`nWhich apps?"; for ($i = 0; $i -lt $list.Count; $i++) { Say ('  {0,2}  {1}' -f ($i + 1), $list[$i].Name) }
+        do { $pick = Ask 'Press Enter for all, or type numbers, for example 1,3' ((1..$list.Count) -join ',') } until ($pick -match '^\s*([1-9]|10)(\s*,\s*([1-9]|10))*\s*$')
     }
     $chosen = @($pick -split ',' | ForEach-Object { [int]$_.Trim() } | Sort-Object -Unique | ForEach-Object { $list[$_ - 1] })
     if ($kind -ne 'none') { Backup-Card $root $kind }
