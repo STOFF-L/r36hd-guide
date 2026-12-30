@@ -1,5 +1,22 @@
 # What is new
 
+## Version 2.4 (30 December 2026)
+
+**All apps**
+
+- Mended: after Movies and Music was closed, the menu of TreeFrogUI could not start anything, shut down or reboot any more until the next start. The cause was a damaged file on the SD card. When Linux reads such a file, it locks the whole card ("read only"), and the menu needs to write on the card. Now the card is unlocked again at once. This protects all ten apps, the menu and the games.
+- A damaged file of an app is put aside into the folder `apps/damaged`, and the app makes a new one. Nothing is repaired or deleted. If this happens to you, copy your saved games to a computer and get a new card.
+
+**Movies and Music**
+
+- New: **refresh**. Press **L2** on the page Movies, or **Y > Refresh films, songs and pictures**. The player searches the card again and makes all pictures anew.
+- New: **delete** a film or a song with **Y > Delete this film** or **Delete this song**. It asks first. The file is gone for good.
+- Mended: pictures of films were missing when they could not be stored or read.
+
+**Installer**
+
+- It finds damaged files of the apps and puts them aside.
+
 ## Version 2.3 (30 December 2026)
 
 **All apps**

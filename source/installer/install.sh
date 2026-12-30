@@ -29,8 +29,13 @@ case "$BACKUP" in ''|full|quick|none) ;; *) stop "--backup must be full, quick o
 
 is_card() { [ -f "$1/cubegm/rockbox.sh" ] && [ -f "$1/cubegm/cores/frogui_libretro.so" ]; }
 is_program() { [ "$(head -c 4 "$1" | od -An -tx1 | tr -d ' \n')" = 7f454c46 ]; }
+aside() { # a damaged file of these apps goes into apps/damaged and is never touched again; nothing is repaired or deleted
+    local n=0 d="$CARD/apps/damaged"; mkdir -p "$d" 2>/dev/null; while [ -e "$d/$(printf %03d $n) $(basename "$1")" ]; do n=$((n + 1)); done; mv "$1" "$d/$(printf %03d $n) $(basename "$1")" 2>/dev/null
+}
+broken() { [ -f "$1" ] && [ -r "$1" ] && ! cat "$1" >/dev/null 2>&1; }
 put() { # from, to: the old file stays until the new one is complete and checked
     mkdir -p "$(dirname "$2")" || stop "No folder: $2"
+    if broken "$2"; then aside "$2"; fi
     if [ -f "$2" ] && cmp -s "$1" "$2"; then return; fi
     cp "$1" "$2.new~" || { rm -f "$2.new~"; stop "Cannot write: $2 (is the card full or write-protected?)"; }
     cmp -s "$1" "$2.new~" || { rm -f "$2.new~"; stop "Copied wrongly: $2"; }
@@ -106,6 +111,8 @@ install_apps() { # numbers
     local i f id free need had=; for i in "${!ID[@]}"; do version_on $i; [ -n "$V" ] && had=1; done
     need=$(du -sk "$HERE/files" | cut -f 1); need=$((need + $# * 4000 + 60000)); free=$(df -Pk "$CARD" | tail -n 1 | sed -E 's/^.*[[:space:]]([0-9]+)[[:space:]]+[0-9]+%.*$/\1/')
     [ "$need" -le "$free" ] || stop 'Not enough room on the card. Nothing was copied.'
+    # settings, lists and pictures of the apps that cannot be read any more would lock the card on the console (Linux makes it read only)
+    while IFS= read -r -d '' f; do if broken "$f"; then if aside "$f"; then warn "Damaged, put into apps/damaged: ${f#"$CARD"/}. The app makes a new one."; else warn "Damaged: ${f#"$CARD"/}"; fi; fi; done < <(for d in "$CARD"/apps/*/data; do [ -d "$d" ] && find "$d" -type f -not -path '*/Trash/*' -print0; done; [ -d "$CARD/apps" ] && find "$CARD/apps" -maxdepth 1 -type f -print0)
     say ''; say 'Copying. Do not take the card out.'
     for i in "$@"; do id=${ID[$i]}; say "  ${NAME[$i]}"
         while IFS= read -r -d '' f; do put "$f" "$CARD/${f#"$FROM"/}"; done < <(find "$FROM/apps/$id" -type f -print0)

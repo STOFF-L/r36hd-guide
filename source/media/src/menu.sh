@@ -10,5 +10,7 @@ case "$1" in */frogui_libretro.so)
 		export LD_PRELOAD="$B"
 	fi ;;
 esac
+# A damaged file on the card makes Linux lock the whole card until the next start, and the menu could not start anything or shut down. This unlocks it.
+grep -q " /mnt/sdcard [a-z]* ro[, ]" /proc/mounts && mount -o remount,rw /mnt/sdcard 2>/dev/null
 exec "$P" "$@"
 # end

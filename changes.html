@@ -20,11 +20,20 @@
 <main>
 <div class="wrap page">
   <h1>What is new</h1>
-  <p class="lead">The newest version is <strong>2.3</strong>.</p>
+  <p class="lead">The newest version is <strong>2.4</strong>.</p>
   <p><a class="btn" href="apps.html#update-from-an-older-version">Update your apps</a></p>
   
-  <ul><li><a href="#version-2-3-30-december-2026">Version 2.3 (30 December 2026)</a></li><li><a href="#version-2-2-29-december-2026">Version 2.2 (29 December 2026)</a></li><li><a href="#version-2-1-29-december-2026">Version 2.1 (29 December 2026)</a></li><li><a href="#version-2-0-29-december-2026">Version 2.0 (29 December 2026)</a></li><li><a href="#version-1-0-25-december-2026">Version 1.0 (25 December 2026)</a></li></ul>
+  <ul><li><a href="#version-2-4-30-december-2026">Version 2.4 (30 December 2026)</a></li><li><a href="#version-2-3-30-december-2026">Version 2.3 (30 December 2026)</a></li><li><a href="#version-2-2-29-december-2026">Version 2.2 (29 December 2026)</a></li><li><a href="#version-2-1-29-december-2026">Version 2.1 (29 December 2026)</a></li><li><a href="#version-2-0-29-december-2026">Version 2.0 (29 December 2026)</a></li><li><a href="#version-1-0-25-december-2026">Version 1.0 (25 December 2026)</a></li></ul>
 </div>
+<section id="version-2-4-30-december-2026" class="g"><div class="wrap">
+<h2>Version 2.4 (30 December 2026)</h2>
+<p><strong>All apps</strong></p>
+<ul><li>Mended: after Movies and Music was closed, the menu of TreeFrogUI could not start anything, shut down or reboot any more until the next start. The cause was a damaged file on the SD card. When Linux reads such a file, it locks the whole card ("read only"), and the menu needs to write on the card. Now the card is unlocked again at once. This protects all ten apps, the menu and the games.</li><li>A damaged file of an app is put aside into the folder <code>apps/damaged</code>, and the app makes a new one. Nothing is repaired or deleted. If this happens to you, copy your saved games to a computer and get a new card.</li></ul>
+<p><strong>Movies and Music</strong></p>
+<ul><li>New: <strong>refresh</strong>. Press <strong>L2</strong> on the page Movies, or <strong>Y &gt; Refresh films, songs and pictures</strong>. The player searches the card again and makes all pictures anew.</li><li>New: <strong>delete</strong> a film or a song with <strong>Y &gt; Delete this film</strong> or <strong>Delete this song</strong>. It asks first. The file is gone for good.</li><li>Mended: pictures of films were missing when they could not be stored or read.</li></ul>
+<p><strong>Installer</strong></p>
+<ul><li>It finds damaged files of the apps and puts them aside.</li></ul>
+</div></section>
 <section id="version-2-3-30-december-2026" class="g"><div class="wrap">
 <h2>Version 2.3 (30 December 2026)</h2>
 <p><strong>All apps</strong></p>
@@ -78,7 +87,7 @@
 
 </main>
 <footer><div class="wrap">
-<p>Apps version 2.3, 30 December 2026. <strong>Tested only on the R36HD with board R36S-H.05-V1.2.</strong> On every device you use the guide and the apps at your own risk, so keep a backup.</p>
+<p>Apps version 2.4, 30 December 2026. <strong>Tested only on the R36HD with board R36S-H.05-V1.2.</strong> On every device you use the guide and the apps at your own risk, so keep a backup.</p>
 <p>It is a fan project, not connected to TreeFrogUI or the makers of the consoles. It contains no games. Names and trademarks belong to their owners.</p>
 </div></footer>
 </body>

@@ -29,9 +29,22 @@ function Say($text, $colour = 'Gray') { Write-Host $text -ForegroundColor $colou
 function Ask($question, $default) { if ($Yes) { return $default }; $a = (Read-Host "$question [$default]").Trim(); if ($a) { $a } else { $default } }
 function Is-Card($root) { (Test-Path -LiteralPath "$root\cubegm\rockbox.sh") -and (Test-Path -LiteralPath "$root\cubegm\cores\frogui_libretro.so") }
 function Is-Program($p) { $s = [IO.File]::OpenRead($p); try { $b = New-Object byte[] 4; [void]$s.Read($b, 0, 4); return ($b[0] -eq 0x7F -and $b[1] -eq 0x45 -and $b[2] -eq 0x4C -and $b[3] -eq 0x46) } finally { $s.Close() } }
+function Test-Readable($p) { try { $s = [IO.File]::OpenRead($p); try { $b = New-Object byte[] 65536; while ($s.Read($b, 0, $b.Length) -gt 0) { }; return $true } finally { $s.Close() } } catch { $e = $_.Exception; while ($e.InnerException) { $e = $e.InnerException }; return ($e.HResult -band 0xFFFF) -in 2, 3, 5, 32, 33 } }   # not there, not allowed or in use is not "damaged"
+function Move-Aside($p) {   # a damaged file of these apps goes into apps\damaged and is never touched again; nothing is repaired or deleted
+    $m = $p.LastIndexOf('\apps\'); if ($m -lt 0) { return $false }
+    $d = $p.Substring(0, $m) + '\apps\damaged'; $n = 0
+    try { [void][IO.Directory]::CreateDirectory($d); do { $to = '{0}\{1:000} {2}' -f $d, $n++, (Split-Path -Leaf $p) } while (Test-Path -LiteralPath $to); [IO.File]::Move($p, $to); return $true } catch { }
+    # Windows does not move a damaged file. Then its folder goes aside, and everything else in it comes back into a new folder of the same name.
+    $dir = Split-Path -Parent $p; if ($dir -notmatch '\\apps\\[^\\]+\\data(\\|$)') { return $false }
+    try { $n = 0; do { $to = '{0}\{1:000} {2}' -f $d, $n++, (Split-Path -Leaf $dir) } while (Test-Path -LiteralPath $to); [IO.Directory]::Move($dir, $to) } catch { return $false }
+    [void][IO.Directory]::CreateDirectory($dir); $leaf = Split-Path -Leaf $p
+    foreach ($c in @(Get-ChildItem -LiteralPath $to -Force)) { if ($c.Name -ne $leaf) { try { if ($c.PSIsContainer) { [IO.Directory]::Move($c.FullName, "$dir\$($c.Name)") } else { [IO.File]::Move($c.FullName, "$dir\$($c.Name)") } } catch { } } }
+    return $true
+}
 function Copy-Checked($from, $to) {
     [void][IO.Directory]::CreateDirectory((Split-Path -Parent $to))
     $hash = (Get-FileHash -LiteralPath $from).Hash
+    if ((Test-Path -LiteralPath $to) -and -not (Test-Readable $to)) { [void](Move-Aside $to) }
     if ((Test-Path -LiteralPath $to) -and (Get-Item -LiteralPath $to -Force).Length -eq (Get-Item -LiteralPath $from -Force).Length -and (Get-FileHash -LiteralPath $to).Hash -eq $hash) { return }   # already the same
     $tmp = "$to.new~"   # the old file stays until the new one is complete and checked
     [IO.File]::Copy($from, $tmp, $true)
@@ -158,6 +171,12 @@ function Install-Apps($root, $chosen) {
     $size = 0; foreach ($c in $copy) { $size += (Get-Item -LiteralPath $c[0]).Length }
     if ($size + 60MB -gt (New-Object IO.DriveInfo ([IO.Path]::GetPathRoot("$root\"))).AvailableFreeSpace) { throw 'Not enough room on the card. Nothing was copied.' }
     Say ("`nCopying {0} files, {1:n0} MB. Do not take the card out." -f $copy.Count, ($size / 1MB)) 'Cyan'
+    # settings, lists and pictures of the apps that cannot be read any more would lock the card on the console (Linux makes it read only)
+    $bad = @(); if (Test-Path -LiteralPath "$root\apps") {
+        $own = @(Get-ChildItem -LiteralPath "$root\apps" -File -Force) + @($list | ForEach-Object { "$root\apps\$($_.Id)\data" } | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Get-ChildItem -LiteralPath $_ -Recurse -File -Force -ErrorAction SilentlyContinue })
+        $bad = @($own | Where-Object { $_.FullName -notlike '*\Trash\*' -and -not (Test-Readable $_.FullName) })
+    }
+    if ($bad.Count) { $ok = @($bad | Where-Object { -not (Test-Path -LiteralPath $_.FullName) -or (Move-Aside $_.FullName) }).Count; Say "$ok of $($bad.Count) damaged files of the apps were put into apps\damaged. The apps make new ones." 'Yellow' }
     foreach ($c in $copy) { Copy-Checked $c[0] $c[1] }
     Remove-IfThere "$root\apps\charging\watch.sh"; Remove-IfThere "$root\apps\charging\charge_watch"   # they are in apps\system since 2.3
     foreach ($d in 'roms\videos', 'roms\music', 'roms\Ebook') { [void][IO.Directory]::CreateDirectory("$root\$d") }

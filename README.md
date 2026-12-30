@@ -2,7 +2,7 @@
 
 Ten free apps for cheap handhelds that run [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI), and a simple guide for the **R36HD**, an R36S clone.
 
-**Current version: 2.3** (29 December 2026) · [What is new](https://stoff-l.github.io/r36hd-guide/changes.html)
+**Current version: 2.4** (29 December 2026) · [What is new](https://stoff-l.github.io/r36hd-guide/changes.html)
 
 ### [Download the apps](https://github.com/STOFF-L/r36hd-guide/raw/main/downloads/R36HD-Apps.zip) · [Install or update](https://stoff-l.github.io/r36hd-guide/apps.html) · [Open the website](https://stoff-l.github.io/r36hd-guide/)
 

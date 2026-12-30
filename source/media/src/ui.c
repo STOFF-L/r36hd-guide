@@ -1,5 +1,6 @@
 // Screen, buttons, text, menus, status bar, volume and battery: shared by all the apps
 #include "ui.h"
+#include "card.h"
 void alarm_tick(void); void clock_keep(bool); // alarm.c
 #include <ft2build.h>
 #include FT_FREETYPE_H
@@ -34,10 +35,13 @@ static void onsig(int s){ ui_quit=1; }
 const char *ui_accents[]={"Green","Blue","Orange","Pink","Purple","Gold"}; int ui_naccents=6;
 void ui_theme(int a){ static const uint32_t c[][2]={{0x2DD4A7,0x06231B},{0x4DA3FF,0x04182E},{0xFF8A3D,0x2B1202},{0xFF6B9D,0x2E0615},{0xA98BFF,0x160A33},{0xF5C542,0x2A1F00}}; if(a<0||a>=ui_naccents) a=0; C_ACC=c[a][0]; C_ONACC=c[a][1]; }
 // ---------------------------------------------------------------- files
+bool card_check(void){ return card_rw(); }
+// A damaged file of these apps is put into the folder apps/damaged and never touched again. The app then makes a new one. Files of the user are not moved.
+static void aside(const char *p){ card_rw(); if(strncmp(p,CARD_"/apps/",13)||strstr(p,"/Trash/")||strstr(p,"/fonts/")||!strncmp(p,CARD_"/apps/damaged/",21)) return; char o[700]; mkdir(CARD_"/apps/damaged",0777); for(int i=0;i<1000;i++){ snprintf(o,sizeof o,CARD_"/apps/damaged/%03d %s",i,strrchr(p,'/')+1); if(access(o,F_OK)){ if(!rename(p,o)) printf("damaged file put aside: %s\n",p); break; } } card_rw(); }
 char *file_read(const char *p,size_t max,size_t *n){ FILE *f=fopen(p,"rb"); if(!f) return 0; size_t cap=65536,l=0,r; char *b=malloc(cap+1);
-	while(b&&(r=fread(b+l,1,cap-l,f))>0){ l+=r; if(l>=max) break; if(l==cap){ char *q=realloc(b,(cap*=2)+1); if(!q) break; b=q; } } fclose(f); if(b) b[l]=0; if(n) *n=l; return b; }
-bool file_write(const char *p,const char *d,size_t n){ char t[600]; snprintf(t,sizeof t,"%s.new",p); FILE *f=fopen(t,"wb"); if(!f) return false; bool ok=fwrite(d,1,n,f)==n; ok=fflush(f)==0&&ok; fsync(fileno(f)); ok=fclose(f)==0&&ok;
-	if(ok&&rename(t,p)==0) return true; unlink(t); return false; }
+	while(b&&(r=fread(b+l,1,cap-l,f))>0){ l+=r; if(l>=max) break; if(l==cap){ char *q=realloc(b,(cap*=2)+1); if(!q) break; b=q; } } bool bad=ferror(f)!=0; fclose(f); if(bad) aside(p); if(b) b[l]=0; if(n) *n=l; return b; }
+bool file_write(const char *p,const char *d,size_t n){ if(!strncmp(p,CARD_"/",12)){ card_rw(); free(file_read(p,1<<24,0)); /* a damaged old one goes aside first */ } char t[600]; snprintf(t,sizeof t,"%s.new",p); FILE *f=fopen(t,"wb"); if(!f) return false; bool ok=fwrite(d,1,n,f)==n; ok=fflush(f)==0&&ok; fsync(fileno(f)); ok=fclose(f)==0&&ok;
+	ok=ok&&rename(t,p)==0; if(!ok) unlink(t); if(!strncmp(p,CARD_"/",12)) card_rw(); return ok; }
 void mkdirs(const char *p){ char b[600]; snprintf(b,sizeof b,"%s",p); for(char *q=b+1;*q;q++) if(*q=='/'){ *q=0; mkdir(b,0777); *q='/'; } mkdir(b,0777); }
 const char *base_name(const char *p){ const char *s=strrchr(p,'/'); return s?s+1:p; }
 uint32_t hash32(const char *s){ uint32_t h=2166136261u; while(*s) h=(h^(uint8_t)*s++)*16777619u; return h; }
@@ -112,7 +116,7 @@ static void sys_init(void){ loadset(); if(tout){ vol=nearest(30); hwlast=30; lit
 	int h=hwget(); if(h>=0){ vol=nearest(h); hwlast=h; if(vol>=1&&vol<=NNI) ui_gain=(int)(65536*pow(10,nightdb[vol-1]/20.0)); } if(!access("/usr/bin/cubevol",F_OK)){ mq=queue("/tmp/process_msg"); pq=queue("/tmp/cube_process_msg"); }
 	gdn=dtnum("key-volume-down"); gup=dtnum("key-volume-up"); if(gdn>=0&&gdn<128&&gup>=0&&gup<128&&mq>=0&&volfd>=0&&vol>=0){ int m=open("/dev/mem",O_RDONLY|O_SYNC); if(m>=0){ void *p=mmap(0,4096,PROT_READ,MAP_SHARED,m,0x18800000); if(p!=MAP_FAILED) gp=p; close(m); } } sysok=true; if(gp) say(0x100,0); batread(); ui_full(false); }
 static void sys_done(void){ if(!sysok) return; clock_keep(true); hold=false; ui_dim(false); ui_playing(false); if(ui_isoff) ui_screen(true); if(gp) say(0x101,0); if(pmdue>=0) pmput(pmdue); if(litwas>=0&&litnow!=litwas) litset(litwas); ui_saveset(); sysok=false; }
-__attribute__((constructor)) static void onrestore(int c,char **v){ if(c<2||strcmp(v[1],"--restore")) return; mq=queue("/tmp/process_msg"); say(0x101,0); say(0x103,0); say(0x10c,0); char *b=file_read("/tmp/tfm_light",16,0); if(b&&atoi(b)>0){ litfd=open("/dev/backlight",O_RDWR); litset(atoi(b)); unlink("/tmp/tfm_light"); } _exit(0); } // run.sh calls this in case the app was stopped the hard way
+__attribute__((constructor)) static void onrestore(int c,char **v){ if(c<2||strcmp(v[1],"--restore")) return; mq=queue("/tmp/process_msg"); say(0x101,0); say(0x103,0); say(0x10c,0); char *b=file_read("/tmp/tfm_light",16,0); if(b&&atoi(b)>0){ litfd=open("/dev/backlight",O_RDWR); litset(atoi(b)); unlink("/tmp/tfm_light"); } card_rw(); _exit(0); } // run.sh calls this in case the app was stopped the hard way
 static bool gpio(int n){ static const short b[]={0x44,0xc4,0xe4,0x344}; return !(*(volatile uint32_t*)(gp+b[n/32]+12)>>(n%32)&1); }
 static void batlog(int64_t t){ static int64_t at; static unsigned boot; if(t<at||!bat.ok) return; at=t+600000; if(!boot){ char *b=file_read("/proc/sys/kernel/random/boot_id",64,0); boot=b?hash32(b)|1:1; free(b); } char p[400]; snprintf(p,sizeof p,"%s/../battery.csv",ui_dir); FILE *f=fopen(p,"a"); if(f){ struct timespec u; clock_gettime(CLOCK_MONOTONIC,&u); fprintf(f,"%u,%ld,%ld,%d,%d,%d\n",boot,(long)u.tv_sec,(long)time(0),bat.mv,bat.pct,bat.plug); fclose(f); } } // every 10 minutes, for Battery Care
 static void sysrun(int64_t t){ static int64_t bt,vt,ht; static int vk; static char lc[8]; bool draw=false;
@@ -254,4 +258,4 @@ void ui_system(void (*bg)(void)){ static Menu m,h; m.sel=0; for(;;){ m_reset(&m,
 static void onsegv(int s,siginfo_t *i,void *c){ ucontext_t *u=c; char b[400]; int n=sprintf(b,"CRASH sig %d addr %p pc %llx ra %llx stack",s,i->si_addr,(unsigned long long)u->uc_mcontext.pc,(unsigned long long)u->uc_mcontext.gregs[31]); unsigned *sp=(unsigned*)(uintptr_t)u->uc_mcontext.gregs[29]; for(int k=0,m=0;k<400&&m<14;k++) if(sp[k]>0x60000&&sp[k]<0x280000){ n+=sprintf(b+n," %x",sp[k]); m++; } b[n++]='\n'; write(1,b,n); _exit(139); }
 bool ui_init(const char *dir,const char *fonts){ snprintf(ui_dir,sizeof ui_dir,"%s",dir); signal(SIGINT,onsig); signal(SIGTERM,onsig); signal(SIGHUP,onsig); signal(SIGPIPE,SIG_IGN); geometry(); char *e=getenv("TFM_TEST"); if(e){ struct sigaction sa={0}; sa.sa_sigaction=onsegv; sa.sa_flags=SA_SIGINFO; sigaction(SIGSEGV,&sa,0); sigaction(SIGBUS,&sa,0); tout=fopen("/dev/ttyS1","wb"); tevery=atoi(e); while((e=strchr(e,' '))){ e++; if(sscanf(e,"%d:%x:%d",&tk[ntk].f,(unsigned*)&tk[ntk].m,&tk[ntk].l)==3&&ntk<255) ntk++; } }
 	else { fbopen(); keymap(); } PH=H; cvb=cv=calloc(W*PH,4); shadow=calloc(W*PH,4); ctx=fz_new_context(0,0,16<<20); if(!cv||!shadow||!ctx) return false; noclip(); sys_init(); FT_Init_FreeType(&ft); static const char *n[]={"NotoSans-Regular.otf","NotoNaskhArabic-Regular.otf","DroidSansFallback.ttf"}; char p[400]; for(int i=0;i<3;i++){ snprintf(p,sizeof p,"%s/%s",fonts,n[i]); addface(p); } if(!nf) addface("/mnt/sdcard/cubegm/Tahoma.ttf"); addface("/mnt/sdcard/frogui/fonts/TreeFrogUnicode.ttf"); return nf>0&&(tout||fbm); }
-void ui_close(void){ sys_done(); if(fbm){ memset(fbm,0,fbl); munmap(fbm,fbl); } if(fbfd>=0) close(fbfd); if(tout) fclose(tout); if(joy) shmdt((void*)joy); }
+void ui_close(void){ sys_done(); card_rw(); if(fbm){ memset(fbm,0,fbl); munmap(fbm,fbl); } if(fbfd>=0) close(fbfd); if(tout) fclose(tout); if(joy) shmdt((void*)joy); }

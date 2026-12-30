@@ -8,7 +8,7 @@ enum { K_LEFT,K_RIGHT,K_UP,K_DOWN,K_A,K_B,K_X,K_Y,K_L1,K_R1,K_L2,K_R2,K_START,K_
 #define KB(k) (1u<<(k))
 #define RGB(c) (0xFF000000u|(c))
 #define ARGB(a,c) (((uint32_t)(a)<<24)|((c)&0xFFFFFF))
-#define APPS_VERSION "2.3"
+#define APPS_VERSION "2.4"
 extern int W,H,PH; extern uint32_t *cv;            // the picture being drawn, 0xAARRGGBB
 extern uint32_t C_BG,C_CARD,C_CARD2,C_TEXT,C_DIM,C_ACC,C_ONACC; // colours
 extern fz_context *ctx; extern volatile int ui_quit; extern char ui_dir[256];
@@ -54,5 +54,5 @@ bool ui_confirm(const char *title,const char *text,void (*bg)(void)); void ui_in
 int64_t ui_time(const char *title,int64_t ms,int64_t max,void (*bg)(void)); // -1 = cancelled
 extern void (*ui_tick)(void);                   // called at each tick, also in menus
 // files
-char *file_read(const char *p,size_t max,size_t *n); bool file_write(const char *p,const char *d,size_t n);
+char *file_read(const char *p,size_t max,size_t *n); bool file_write(const char *p,const char *d,size_t n); bool card_check(void); // card_check: the card can be written again if a damaged file had locked it
 void mkdirs(const char *p); const char *base_name(const char *p); uint32_t hash32(const char *s); int natcmp(const char *a,const char *b);

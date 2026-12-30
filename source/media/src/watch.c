@@ -1,7 +1,9 @@
 // charge_watch: a very small program that runs beside TreeFrogUI. It sees when the charger is connected and opens the app Charging.
+// It makes the card writable again when a damaged file had locked it (card.h), so the menu always works.
 // It also keeps the big battery picture of the console away (icon.c).
 // It runs from /tmp and keeps no file of the card open. It never stops a game: it only acts while the menu of TreeFrogUI is shown.
 #include "charge.h"
+#include "card.h"
 #include <ctype.h>
 #include <dirent.h>
 #include <fcntl.h>
@@ -36,10 +38,10 @@ static bool start(void) {
 static int full(void) { int v = 1380; char l[80]; FILE *f = fopen(CARD "/apps/settings.txt", "r"); if (f) { while (fgets(l, sizeof l, f)) sscanf(l, "battery_full=%d", &v); fclose(f); } return v < 1300 || v > 1500 ? 1380 : v; }
 int main(void) {
 	int lk = open("/tmp/tfm_watch.lock", O_CREAT | O_RDWR | O_CLOEXEC, 0600); if (lk < 0 || flock(lk, LOCK_EX | LOCK_NB)) return 0; chdir("/"); signal(SIGHUP, SIG_IGN); nice(10);
-	if (getenv("TFM_BATF")) bfd = -7, cfd = -5; else { bfd = node("adc-bat-level", "/dev/check_adc1"); cfd = node("adc-bat-charging", "/dev/check_adc5"); if (bfd < 0 || cfd < 0) for (;; sleep(2)) icon_check(); }
+	if (getenv("TFM_BATF")) bfd = -7, cfd = -5; else { bfd = node("adc-bat-level", "/dev/check_adc1"); cfd = node("adc-bat-charging", "/dev/check_adc5"); if (bfd < 0 || cfd < 0) for (;; sleep(2)) icon_check(), card_rw(); }
 	static Chg c; int fv = full(), was = 0, same = 0, seen = 0, want = 0; bool told = false; // want: 1 = connected, 2 = full
 	for (;; sleep(want ? 1 : 2)) {
-		icon_check();
+		icon_check(); card_rw();
 		int r = adc(bfd), g = adc(cfd); if (r <= 0 || g < 0) continue; int pl = g * 1890 / 241 >= 400; same = pl == was ? same + 1 : 0; was = pl; if (same < 1) continue; // two equal readings
 		if (pl != c.plug) fv = full(); int before = c.plug; chg_update(&c, r * 1890 / 241.0, pl, fv, SET);
 		if (!pl) { want = seen = 0; told = false; continue; }

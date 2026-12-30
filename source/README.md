@@ -1,4 +1,4 @@
-# Source code of the apps for TreeFrogUI, version 2.3
+# Source code of the apps for TreeFrogUI, version 2.4
 
 | File | App or part |
 |---|---|
@@ -11,6 +11,7 @@
 | `media/src/charging.c`, `charge.c` | Charging, and the calculation of level and time |
 | `media/src/watch.c` | the small helper that sees the charger and opens Charging |
 | `media/src/icon.c` | part of that helper: asks the running system program not to draw the big battery picture |
+| `media/src/card.h` | makes the card writable again after Linux locked it because of a damaged file |
 | `media/src/back.c`, `menu.sh` | after an app closes, TreeFrogUI opens My Apps again |
 | `media/src/clock.c`, `zones.h` | Clock |
 | `media/src/calendar.c`, `calsys.c` | Calendar |
